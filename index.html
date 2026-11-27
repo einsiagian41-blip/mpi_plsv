@@ -1,0 +1,3212 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLSV RoboLab — Matematika Kelas VIII | SMP Negeri 2 Dusun Selatan</title>
+
+  <!-- Google Fonts: Fredoka (Display Ramah) & Nunito (Body Nyaman Dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Tema Pastel Robotik -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Fredoka', 'Nunito', 'Segoe UI', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              bg: '#F8F7FF',
+              lavender: '#EDE9FE',
+              lavenderAccent: '#8B5CF6',
+              sky: '#E0F2FE',
+              skyAccent: '#0EA5E9',
+              mint: '#DCFCE7',
+              mintAccent: '#10B981',
+              peach: '#FFEDD5',
+              peachAccent: '#F97316',
+              butter: '#FEF9C3',
+              butterAccent: '#EAB308',
+              rose: '#FCE7F3',
+              roseAccent: '#EC4899',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Latar Belakang Pastel Robotik dengan Pola Titik Halus */
+    body {
+      background-color: #F8F7FF;
+      background-image:
+        radial-gradient(#DDD6FE 1.15px, transparent 1.15px),
+        radial-gradient(#BAE6FD 1.15px, #F8F7FF 1.15px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    /* Transisi Pergantian Bagian Pembelajaran */
+    .section-view {
+      display: none;
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Animasi Maskot Robot "Robo-Math" */
+    @keyframes floatBot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .animate-float-bot {
+      animation: floatBot 3.2s ease-in-out infinite;
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.32; }
+      50% { transform: scaleX(0.82); opacity: 0.16; }
+    }
+    .robot-shadow {
+      transform-origin: center;
+      animation: shadowPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes blinkEye {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.1); }
+    }
+    .robot-eye {
+      transform-origin: center;
+      animation: blinkEye 3.8s infinite;
+    }
+
+    @keyframes antennaPulse {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.24); }
+    }
+    .robot-antenna-glow {
+      transform-origin: center;
+      animation: antennaPulse 1.7s ease-in-out infinite;
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-14deg); }
+    }
+    .robot-wave-arm {
+      transform-origin: 185px 158px;
+      animation: waveArm 2.8s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      transform-origin: center;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .animate-spin-reverse {
+      transform-origin: center;
+      animation: spinReverse 30s linear infinite;
+    }
+
+    /* Efek Flip Card 3D untuk Apersepsi */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Animasi Kemiringan Lengan Timbangan SVG */
+    #scale-beam-group {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: 300px 115px;
+    }
+    #scale-left-pan-group, #scale-right-pan-group {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Custom Scrollbar Halus pada Sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #DDD6FE;
+      border-radius: 9999px;
+    }
+
+    /* Gaya Cetak Sertifikat */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-modal, #certificate-modal * {
+        visibility: visible;
+      }
+      #certificate-modal {
+        position: fixed;
+        inset: 0;
+        background: white !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row selection:bg-purple-200 selection:text-purple-900">
+
+  <!-- TOAST NOTIFIKASI (PENGGANTI ALERT) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+  <!-- TOP BAR KHUSUS MOBILE & TABLET (< 1024px) -->
+  <div class="lg:hidden sticky top-0 z-40 bg-gradient-to-r from-[#EDE9FE] via-[#E0F2FE] to-[#FFEDD5] border-b border-[#DDD6FE] px-4 py-3 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2.5">
+      <button
+        onclick="toggleMobileSidebar()"
+        aria-label="Buka Menu Navigasi"
+        class="p-2.5 rounded-2xl bg-white border border-[#DDD6FE] text-purple-700 hover:bg-purple-50 shadow-sm transition active:scale-95"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+      </button>
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl bg-[#E0F2FE] border border-[#7DD3FC] flex items-center justify-center text-base">🤖</span>
+        <div>
+          <p class="text-sm font-display font-bold text-slate-800 leading-tight">PLSV RoboLab</p>
+          <p class="text-[11px] font-bold text-[#8B5CF6]">Matematika Kelas VIII</p>
+        </div>
+      </div>
+    </div>
+    <span id="mobile-progress-badge" class="px-3 py-1 rounded-full bg-white border border-[#86EFAC] text-[#059669] text-xs font-extrabold">
+      6%
+    </span>
+  </div>
+
+  <!-- BACKDROP OVERLAY MOBILE DRAWER -->
+  <div id="sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-xs hidden lg:hidden transition-opacity"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOOLBAR NAVIGASI SEBELAH KIRI (FIXED LEFT SIDEBAR 280px)              -->
+  <!-- ===================================================================== -->
+  <aside
+    id="left-sidebar"
+    aria-label="Toolbar Navigasi Pembelajaran"
+    style="background: linear-gradient(180deg, #EDE9FE 0%, #E0F2FE 52%, #FFEDD5 100%);"
+    class="fixed top-0 left-0 bottom-0 z-50 w-[280px] border-r-2 border-[#DDD6FE] flex flex-col justify-between shadow-xl lg:shadow-md transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out"
+  >
+    <!-- Area Scrollable Atas & Tengah Sidebar -->
+    <div class="p-4 space-y-4 overflow-y-auto sidebar-scroll flex-1">
+      <!-- 1. Header Maskot Mini Robot Pastel -->
+      <div class="relative rounded-2xl bg-white/95 border-2 border-[#BAE6FD] p-3.5 shadow-xs">
+        <button
+          onclick="closeMobileSidebar()"
+          aria-label="Tutup Menu"
+          class="lg:hidden absolute top-2.5 right-2.5 w-7 h-7 rounded-xl bg-[#FCE7F3] border border-[#FBCFE8] text-[#EC4899] font-bold text-xs flex items-center justify-center"
+        >
+          ✕
+        </button>
+
+        <div class="flex items-center gap-3">
+          <div class="w-13 h-13 shrink-0 animate-float-bot">
+            <svg viewBox="0 0 100 100" class="w-14 h-14" role="img" aria-label="Maskot Mini Robo-Math">
+              <line x1="50" y1="10" x2="50" y2="23" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" />
+              <circle cx="50" cy="9" r="6" fill="#FDBA74" stroke="#F97316" stroke-width="2" class="robot-antenna-glow" />
+              <rect x="12" y="40" width="9" height="22" rx="4.5" fill="#FCE7F3" stroke="#EC4899" stroke-width="2" />
+              <rect x="79" y="40" width="9" height="22" rx="4.5" fill="#FCE7F3" stroke="#EC4899" stroke-width="2" />
+              <rect x="20" y="22" width="60" height="52" rx="18" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5" />
+              <rect x="27" y="30" width="46" height="34" rx="12" fill="#DCFCE7" stroke="#10B981" stroke-width="2" />
+              <circle cx="40" cy="45" r="4.5" fill="#0F172A" class="robot-eye" />
+              <circle cx="41.5" cy="43.5" r="1.5" fill="#FFFFFF" />
+              <circle cx="60" cy="45" r="4.5" fill="#0F172A" class="robot-eye" />
+              <circle cx="61.5" cy="43.5" r="1.5" fill="#FFFFFF" />
+              <ellipse cx="34" cy="52" rx="3.5" ry="2" fill="#F9A8D4" />
+              <ellipse cx="66" cy="52" rx="3.5" ry="2" fill="#F9A8D4" />
+              <path d="M44 54 Q50 60 56 54" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" />
+              <rect x="30" y="76" width="40" height="16" rx="8" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+              <circle cx="50" cy="84" r="3.5" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-[#EDE9FE] text-[#7C3AED] text-[10px] font-extrabold uppercase tracking-wider">
+              Kurikulum Merdeka
+            </span>
+            <h1 class="text-base font-display font-bold text-slate-800 leading-tight mt-0.5">
+              PLSV RoboLab
+            </h1>
+            <p class="text-xs font-bold text-[#0EA5E9]">Kelas VIII • Fase D</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Input Nama Peserta Didik -->
+      <div class="rounded-2xl bg-[#FEF9C3]/90 border border-[#FDE047] p-3 space-y-1.5">
+        <label for="sidebar-student-name" class="flex items-center justify-between text-[11px] font-extrabold text-[#854D0E] uppercase tracking-wider">
+          <span>🧑‍🚀 Nama Peserta Didik</span>
+          <span class="text-[10px] font-bold text-amber-700">Auto-Sync</span>
+        </label>
+        <input
+          type="text"
+          id="sidebar-student-name"
+          placeholder="Ketik namamu di sini..."
+          oninput="syncStudentName(this.value)"
+          class="w-full rounded-xl bg-white border border-[#FDE047] px-3 py-2 text-xs font-bold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-300"
+        />
+      </div>
+
+      <!-- 3. Bilah Energi Belajar (Progress Bar) -->
+      <div class="rounded-2xl bg-[#DCFCE7]/90 border border-[#86EFAC] p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-[#065F46] flex items-center gap-1.5">
+            <span>🔋</span><span>Energi Belajar</span>
+          </span>
+          <span id="progress-percent-text" class="px-2 py-0.5 rounded-lg bg-white border border-[#86EFAC] text-xs font-extrabold text-[#059669]">
+            6%
+          </span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-white border border-[#86EFAC] overflow-hidden p-0.5">
+          <div
+            id="progress-bar-fill"
+            class="h-full rounded-full bg-gradient-to-r from-[#0EA5E9] via-[#8B5CF6] to-[#10B981] transition-all duration-500 ease-out"
+            style="width: 6%"
+          ></div>
+        </div>
+        <p class="text-[11px] text-[#047857] font-semibold leading-snug">
+          Jelajahi semua misi untuk mengisi penuh baterai Robo-Math!
+        </p>
+      </div>
+
+      <!-- 4. Menu Navigasi Vertikal 7 Tahap -->
+      <nav aria-label="Menu 7 Tahap Pembelajaran" class="space-y-1.5">
+        <p class="px-2 text-[11px] font-extrabold uppercase tracking-wider text-purple-900/70">
+          🧭 Peta Misi Belajar (7 Tahap)
+        </p>
+
+        <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left text-xs font-bold transition-all border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-[#E0F2FE] text-[#0EA5E9] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+              </svg>
+            </span>
+            <span class="truncate">1. Beranda &amp; Tujuan</span>
+          </div>
+          <span id="nav-check-beranda" class="w-5 h-5 rounded-full bg-[#DCFCE7] text-[#10B981] text-[11px] font-extrabold flex items-center justify-center shrink-0">✓</span>
+        </button>
+
+        <button onclick="navigateTo('apersepsi')" data-nav="apersepsi" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left text-xs font-bold transition-all border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-[#FFEDD5] text-[#F97316] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+              </svg>
+            </span>
+            <span class="truncate">2. Apersepsi &amp; Pemantik</span>
+          </div>
+          <span id="nav-check-apersepsi" class="w-5 h-5 rounded-full bg-slate-200/80 text-slate-400 text-[11px] font-extrabold flex items-center justify-center shrink-0">•</span>
+        </button>
+
+        <button onclick="navigateTo('materi')" data-nav="materi" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left text-xs font-bold transition-all border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-[#EDE9FE] text-[#8B5CF6] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="4" y="4" width="16" height="16" rx="3" />
+                <path stroke-linecap="round" d="M8 9h8M8 13h8M8 17h5" />
+              </svg>
+            </span>
+            <span class="truncate">3. Materi Interaktif</span>
+          </div>
+          <span id="nav-check-materi" class="w-5 h-5 rounded-full bg-slate-200/80 text-slate-400 text-[11px] font-extrabold flex items-center justify-center shrink-0">•</span>
+        </button>
+
+        <button onclick="navigateTo('labmaya')" data-nav="labmaya" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left text-xs font-bold transition-all border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-[#DCFCE7] text-[#10B981] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" d="M12 4v16M6 20h12M4 9l4 6H2l2-6zm16 0l2 6h-6l4-6zM4 9h16" />
+              </svg>
+            </span>
+            <span class="truncate">4. Lab Maya Robo-Balance</span>
+          </div>
+          <span id="nav-check-labmaya" class="w-5 h-5 rounded-full bg-slate-200/80 text-slate-400 text-[11px] font-extrabold flex items-center justify-center shrink-0">•</span>
+        </button>
+
+        <button onclick="navigateTo('diskusi')" data-nav="diskusi" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left text-xs font-bold transition-all border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-[#FCE7F3] text-[#EC4899] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-8 8l3.5-3H19a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h1v3z" />
+              </svg>
+            </span>
+            <span class="truncate">5. Diskusi Kelompok</span>
+          </div>
+          <span id="nav-check-diskusi" class="w-5 h-5 rounded-full bg-slate-200/80 text-slate-400 text-[11px] font-extrabold flex items-center justify-center shrink-0">•</span>
+        </button>
+
+        <button onclick="navigateTo('kuis')" data-nav="kuis" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left text-xs font-bold transition-all border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-[#FEF9C3] text-[#EAB308] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="8" />
+                <circle cx="12" cy="12" r="3" />
+                <path stroke-linecap="round" d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+              </svg>
+            </span>
+            <span class="truncate">6. Kuis Interaktif</span>
+          </div>
+          <span id="nav-check-kuis" class="w-5 h-5 rounded-full bg-slate-200/80 text-slate-400 text-[11px] font-extrabold flex items-center justify-center shrink-0">•</span>
+        </button>
+
+        <button onclick="navigateTo('refleksi')" data-nav="refleksi" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left text-xs font-bold transition-all border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-[#E0F2FE] text-[#0EA5E9] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.8L12 16.2 6.7 18.9l1-5.8L3.5 9l5.9-.7L12 3z" />
+              </svg>
+            </span>
+            <span class="truncate">7. Refleksi &amp; Penutup</span>
+          </div>
+          <span id="nav-check-refleksi" class="w-5 h-5 rounded-full bg-slate-200/80 text-slate-400 text-[11px] font-extrabold flex items-center justify-center shrink-0">•</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 5. Kontrol Utilitas Bawah Sidebar -->
+    <div class="p-3.5 border-t border-[#DDD6FE] bg-white/85 backdrop-blur-xs space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          id="sound-toggle-btn"
+          onclick="toggleSound()"
+          class="py-2 px-2.5 rounded-xl bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#6D28D9] text-xs font-extrabold border border-[#DDD6FE] transition flex items-center justify-center gap-1.5"
+        >
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Suara On</span>
+        </button>
+
+        <button
+          onclick="finishLearning()"
+          class="py-2 px-2.5 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#EA580C] text-xs font-extrabold border border-[#FED7AA] transition flex items-center justify-center gap-1.5"
+        >
+          <span>🏅</span>
+          <span>Sertifikat</span>
+        </button>
+      </div>
+      <p class="text-[10px] text-center text-slate-500 font-bold">
+        SMP Negeri 2 Dusun Selatan
+      </p>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- AREA KONTEN UTAMA DI SEBELAH KANAN SIDEBAR                            -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 lg:ml-[280px] flex flex-col min-h-screen">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- =================================================================== -->
+      <!-- 1. HALAMAN BERANDA & TUJUAN PEMBELAJARAN (RAPI + ROBOT UTAMA SVG)   -->
+      <!-- =================================================================== -->
+      <section id="sec-beranda" class="section-view active space-y-7">
+
+        <!-- HERO CARD UTAMA: 2 KOLOM RAPI DI DESKTOP, 1 KOLOM DI MOBILE -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#EDE9FE] via-[#E0F2FE] to-[#DCFCE7] border-2 border-[#DDD6FE] p-6 sm:p-9 shadow-md">
+          <!-- Roda Gigi Pastel Berputar Pelan di Latar Belakang -->
+          <svg class="w-44 h-44 text-[#C4B5FD]/40 absolute -top-12 -right-12 animate-spin-slow pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M43 10h14l2 11a30 30 0 019 4l10-6 10 10-6 10a30 30 0 014 9l11 2v14l-11 2a30 30 0 01-4 9l6 10-10 10-10-6a30 30 0 01-9 4l-2 11H43l-2-11a30 30 0 01-9-4l-10 6-10-10 6-10a30 30 0 01-4-9l-11-2V43l11-2a30 30 0 014-9l-6-10 10-10 10 6a30 30 0 019-4l2-11zm7 26a14 14 0 100 28 14 14 0 000-28z"/>
+          </svg>
+          <svg class="w-32 h-32 text-[#7DD3FC]/40 absolute -bottom-10 left-1/3 animate-spin-reverse pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M43 10h14l2 11a30 30 0 019 4l10-6 10 10-6 10a30 30 0 014 9l11 2v14l-11 2a30 30 0 01-4 9l6 10-10 10-10-6a30 30 0 01-9 4l-2 11H43l-2-11a30 30 0 01-9-4l-10 6-10-10 6-10a30 30 0 01-4-9l-11-2V43l11-2a30 30 0 014-9l-6-10 10-10 10 6a30 30 0 019-4l2-11zm7 26a14 14 0 100 28 14 14 0 000-28z"/>
+          </svg>
+
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Kolom Kiri: Badge, Judul, Sapaan & Tombol CTA -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#DDD6FE] text-xs font-extrabold text-[#7C3AED] shadow-xs">
+                <span>📘</span>
+                <span>Matematika • Kelas VIII / Fase D</span>
+              </div>
+
+              <div class="space-y-2">
+                <h2 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-display font-bold text-slate-900 tracking-tight leading-tight">
+                  Persamaan Linear Satu Variabel
+                </h2>
+                <p id="hero-personal-greeting" class="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl">
+                  Yuk belajar menjaga keseimbangan aljabar bersama <strong>Robo-Math</strong>! Temukan nilai variabel <em>x</em> melalui eksperimen timbangan maya, permainan detektif, dan tantangan seru sehari-hari.
+                </p>
+              </div>
+
+              <!-- Tombol CTA Utama & Sekunder -->
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  onclick="navigateTo('apersepsi')"
+                  class="group inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-[#8B5CF6] to-[#0EA5E9] hover:from-[#7C3AED] hover:to-[#0284C7] text-white font-display font-bold text-base shadow-lg shadow-purple-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <span class="w-8 h-8 rounded-xl bg-white/25 flex items-center justify-center text-base group-hover:scale-110 transition-transform">🚀</span>
+                  <span>MULAI BELAJAR</span>
+                  <span class="group-hover:translate-x-1 transition-transform">▶</span>
+                </button>
+
+                <button
+                  onclick="navigateTo('labmaya')"
+                  class="inline-flex items-center gap-2.5 px-5 py-4 rounded-2xl bg-white/95 hover:bg-[#DCFCE7] text-[#059669] font-extrabold text-sm border-2 border-[#86EFAC] shadow-xs transition"
+                >
+                  <span>⚖️</span>
+                  <span>Coba Lab Maya</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Animasi Robot Utama "Robo-Math" Interaktif -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <!-- Gelembung Sapaan Interaktif Robo-Math -->
+              <div id="hero-robot-bubble" class="mb-3 px-4 py-2.5 rounded-2xl bg-white/95 border-2 border-[#BAE6FD] shadow-sm text-xs font-extrabold text-[#0369A1] text-center max-w-xs relative transition-all">
+                <span id="hero-robot-speech">"Halo! Klik aku untuk dapat sapaan semangat dari Robo-Math! 🤖✨"</span>
+                <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-[#BAE6FD] rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+              </div>
+
+              <!-- SVG Robot Utama "Robo-Math" Beresolusi Tinggi Penuh Warna Pastel -->
+              <button
+                type="button"
+                onclick="interactHeroRobot()"
+                title="Klik Robo-Math untuk berinteraksi!"
+                aria-label="Klik Animasi Robot Robo-Math"
+                class="group relative focus:outline-none cursor-pointer transition-transform active:scale-95"
+              >
+                <svg viewBox="0 0 260 270" class="w-56 sm:w-64 h-auto drop-shadow-md" role="img" aria-label="Animasi Robot Utama Robo-Math Pastel">
+                  <!-- Roda Gigi Kecil Pastel di Belakang Robot -->
+                  <g class="animate-spin-slow" style="transform-origin: 48px 72px;">
+                    <circle cx="48" cy="72" r="16" fill="#FCE7F3" stroke="#EC4899" stroke-width="2.5" stroke-dasharray="6 4" />
+                    <circle cx="48" cy="72" r="6" fill="#FFFFFF" />
+                  </g>
+                  <g class="animate-spin-reverse" style="transform-origin: 214px 66px;">
+                    <circle cx="214" cy="66" r="14" fill="#FEF9C3" stroke="#EAB308" stroke-width="2.5" stroke-dasharray="5 4" />
+                    <circle cx="214" cy="66" r="5" fill="#FFFFFF" />
+                  </g>
+
+                  <!-- Bayangan Lantai Berdenyut -->
+                  <ellipse cx="130" cy="252" rx="56" ry="10" fill="#8B5CF6" class="robot-shadow" />
+
+                  <!-- Grup Tubuh Melayang (Floating) -->
+                  <g class="animate-float-bot">
+                    <!-- Antena Sinyal Berdenyut -->
+                    <line x1="130" y1="22" x2="130" y2="48" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="130" cy="18" r="10" fill="#FFEDD5" stroke="#F97316" stroke-width="3" class="robot-antenna-glow" />
+                    <circle cx="130" cy="18" r="4" fill="#F97316" />
+
+                    <!-- Telinga Pastel Rose -->
+                    <rect x="46" y="76" width="16" height="36" rx="8" fill="#FCE7F3" stroke="#EC4899" stroke-width="3" />
+                    <rect x="198" y="76" width="16" height="36" rx="8" fill="#FCE7F3" stroke="#EC4899" stroke-width="3" />
+
+                    <!-- Kepala Robot Pastel Sky Blue -->
+                    <rect x="60" y="46" width="140" height="92" rx="32" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="3.5" />
+                    <!-- Kilau Kepala -->
+                    <path d="M84 58 Q130 52 176 58" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+
+                    <!-- Layar Wajah Pastel Mint -->
+                    <rect x="74" y="62" width="112" height="62" rx="20" fill="#DCFCE7" stroke="#10B981" stroke-width="2.5" />
+
+                    <!-- Mata LED Berkedip -->
+                    <g class="robot-eye" style="transform-origin: 105px 88px;">
+                      <circle cx="105" cy="88" r="9" fill="#0F172A" />
+                      <circle cx="108" cy="85" r="3" fill="#FFFFFF" />
+                    </g>
+                    <g class="robot-eye" style="transform-origin: 155px 88px;">
+                      <circle cx="155" cy="88" r="9" fill="#0F172A" />
+                      <circle cx="158" cy="85" r="3" fill="#FFFFFF" />
+                    </g>
+
+                    <!-- Pipi Merona Pastel -->
+                    <ellipse cx="90" cy="102" rx="7" ry="4" fill="#F9A8D4" opacity="0.85" />
+                    <ellipse cx="170" cy="102" rx="7" ry="4" fill="#F9A8D4" opacity="0.85" />
+
+                    <!-- Senyum Ramah -->
+                    <path d="M116 104 Q130 116 144 104" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" />
+
+                    <!-- Leher -->
+                    <rect x="114" y="138" width="32" height="12" rx="5" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="2.5" />
+
+                    <!-- Tangan Kiri (Memegang Kartu 'x') -->
+                    <path d="M74 162 Q48 174 52 198" fill="none" stroke="#8B5CF6" stroke-width="11" stroke-linecap="round" />
+                    <circle cx="52" cy="198" r="9" fill="#FFEDD5" stroke="#F97316" stroke-width="2.5" />
+
+                    <!-- Tangan Kanan Melambai Ramah (Waving) -->
+                    <g class="robot-wave-arm">
+                      <path d="M186 162 Q216 148 220 120" fill="none" stroke="#8B5CF6" stroke-width="11" stroke-linecap="round" />
+                      <circle cx="220" cy="118" r="10" fill="#FFEDD5" stroke="#F97316" stroke-width="2.5" />
+                    </g>
+
+                    <!-- Badan Robot Pastel Lavender -->
+                    <rect x="74" y="148" width="112" height="74" rx="26" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="3.5" />
+
+                    <!-- Layar Dada Holografik (Persamaan Berganti-ganti) -->
+                    <rect x="88" y="160" width="84" height="42" rx="12" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2.5" />
+                    <text id="robot-chest-eq" x="130" y="187" text-anchor="middle" fill="#7C3AED" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="16">x + 3 = 7</text>
+
+                    <!-- 3 Lampu Indikator Pastel di Bawah Layar -->
+                    <circle cx="106" cy="211" r="4" fill="#10B981" />
+                    <circle cx="130" cy="211" r="4" fill="#EAB308" />
+                    <circle cx="154" cy="211" r="4" fill="#EC4899" />
+
+                    <!-- Kaki Melayang Pastel -->
+                    <rect x="96" y="222" width="22" height="16" rx="8" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5" />
+                    <rect x="142" y="222" width="22" height="16" rx="8" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5" />
+                  </g>
+                </svg>
+                <span class="block text-[11px] font-extrabold text-[#7C3AED] mt-1 group-hover:underline">
+                  ✨ Klik Robo-Math untuk menyapa!
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KARTU IDENTITAS PEMBELAJARAN (GRID 4 KOLOM RAPI & SERAGAM) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="h-full rounded-2xl bg-white/95 border-2 border-[#DCFCE7] p-4 shadow-xs flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-[#DCFCE7] text-[#10B981] flex items-center justify-center text-xl shrink-0">🏫</span>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#059669]">Nama Sekolah</p>
+              <p class="text-sm font-extrabold text-slate-800 leading-snug">SMP NEGERI 2 DUSUN SELATAN</p>
+            </div>
+          </div>
+
+          <div class="h-full rounded-2xl bg-white/95 border-2 border-[#FCE7F3] p-4 shadow-xs flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-[#FCE7F3] text-[#EC4899] flex items-center justify-center text-xl shrink-0">👩‍🏫</span>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#DB2777]">Guru Pengampu</p>
+              <p class="text-sm font-extrabold text-slate-800 leading-snug">EIN PURYANTI SIAGIAN, S.Pd</p>
+            </div>
+          </div>
+
+          <div class="h-full rounded-2xl bg-white/95 border-2 border-[#FFEDD5] p-4 shadow-xs flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-[#FFEDD5] text-[#F97316] flex items-center justify-center text-xl shrink-0">⏱️</span>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C]">Alokasi Waktu</p>
+              <p class="text-sm font-extrabold text-slate-800 leading-snug">3 × 40 Menit</p>
+            </div>
+          </div>
+
+          <div class="h-full rounded-2xl bg-white/95 border-2 border-[#EDE9FE] p-4 shadow-xs flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-[#EDE9FE] text-[#8B5CF6] flex items-center justify-center text-xl shrink-0">🎓</span>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#7C3AED]">Kelas / Fase</p>
+              <p class="text-sm font-extrabold text-slate-800 leading-snug">VIII (8) / Fase D</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KARTU TUJUAN PEMBELAJARAN (GRID 2 KOLOM RAPI, TANPA MODEL ABCD) -->
+        <div class="rounded-3xl bg-white/95 border-2 border-[#DDD6FE] p-6 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EDE9FE] pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#DCFCE7] text-[#059669] mb-1.5">
+                🎯 TARGET KOMPETENSI
+              </span>
+              <h3 class="text-xl sm:text-2xl font-display font-bold text-slate-900">
+                Tujuan Pembelajaran
+              </h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+              Setelah belajar bersama Robo-Math, kamu diharapkan mampu:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Tujuan 1 -->
+            <div class="rounded-2xl bg-gradient-to-br from-[#E0F2FE]/65 to-white border-2 border-[#BAE6FD] p-5 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#E0F2FE] border border-[#7DD3FC] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 48 48" class="w-8 h-8" role="img" aria-label="Ikon Robot Tujuan 1">
+                  <line x1="24" y1="5" x2="24" y2="11" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="24" cy="5" r="3.5" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.5" />
+                  <rect x="9" y="11" width="30" height="26" rx="9" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2.5" />
+                  <text x="24" y="29" text-anchor="middle" fill="#8B5CF6" font-weight="800" font-size="14">1</text>
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-white border border-[#BAE6FD] text-[#0284C7] text-[11px] font-extrabold">
+                  Misi 1
+                </span>
+                <p class="text-sm sm:text-base font-extrabold text-slate-800 leading-snug">
+                  Menghitung nilai variabel yang memenuhi Persamaan Linear Satu Variabel.
+                </p>
+              </div>
+            </div>
+
+            <!-- Tujuan 2 -->
+            <div class="rounded-2xl bg-gradient-to-br from-[#DCFCE7]/65 to-white border-2 border-[#86EFAC] p-5 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#DCFCE7] border border-[#86EFAC] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 48 48" class="w-8 h-8" role="img" aria-label="Ikon Robot Tujuan 2">
+                  <line x1="24" y1="5" x2="24" y2="11" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="24" cy="5" r="3.5" fill="#FCE7F3" stroke="#EC4899" stroke-width="1.5" />
+                  <rect x="9" y="11" width="30" height="26" rx="9" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5" />
+                  <text x="24" y="29" text-anchor="middle" fill="#059669" font-weight="800" font-size="14">2</text>
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-white border border-[#86EFAC] text-[#059669] text-[11px] font-extrabold">
+                  Misi 2
+                </span>
+                <p class="text-sm sm:text-base font-extrabold text-slate-800 leading-snug">
+                  Menyelesaikan masalah nyata sehari-hari yang berkaitan dengan Persamaan Linear Satu Variabel.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RINGKASAN PENDEKATAN PEMBELAJARAN MENDALAM (3 PRINSIP + STRIP ALUR HORIZONTAL) -->
+        <div class="rounded-3xl bg-white/95 border-2 border-[#BAE6FD] p-6 sm:p-7 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 flex items-center gap-2">
+              <span>🌟</span><span>Pendekatan Pembelajaran Mendalam (Deep Learning)</span>
+            </h3>
+            <span class="text-xs font-extrabold text-[#8B5CF6] bg-[#EDE9FE] px-3 py-1 rounded-full">
+              Berkesadaran • Bermakna • Menggembirakan
+            </span>
+          </div>
+
+          <!-- 3 Kartu Prinsip Sejajar -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-[#E0F2FE]/60 border border-[#BAE6FD] p-4 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🧠</span>
+                <h4 class="font-display font-bold text-[#0369A1] text-base">Berkesadaran (Mindful)</h4>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Memahami tujuan belajar, memantau energi kemajuan, dan berpikir langkah demi langkah secara teratur.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#DCFCE7]/60 border border-[#86EFAC] p-4 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🌱</span>
+                <h4 class="font-display font-bold text-[#065F46] text-base">Bermakna (Meaningful)</h4>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Mengaitkan PLSV dengan situasi nyata seperti belanja koperasi sekolah, tabungan, kuota internet, dan taman kelas.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#FFEDD5]/60 border border-[#FDBA74] p-4 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🎉</span>
+                <h4 class="font-display font-bold text-[#9A3412] text-base">Menggembirakan (Joyful)</h4>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Belajar penuh semangat ditemani Robo-Math, simulasi timbangan maya, mini-game, dan kuis interaktif.
+              </p>
+            </div>
+          </div>
+
+          <!-- Strip Alur Horizontal 3 Pengalaman Belajar -->
+          <div class="rounded-2xl bg-[#F8F7FF] border border-[#DDD6FE] p-4">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-3 text-center">
+              🧭 Alur 3 Pengalaman Belajar (Klik untuk langsung menuju tahap)
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+              <button onclick="navigateTo('materi')" class="group flex items-center justify-between p-3.5 rounded-2xl bg-[#EDE9FE] hover:bg-[#DDD6FE] border border-[#C4B5FD] transition text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-white text-[#8B5CF6] font-display font-bold flex items-center justify-center shadow-xs">1</span>
+                  <div>
+                    <p class="font-display font-bold text-[#5B21B6] text-sm">MEMAHAMI</p>
+                    <p class="text-[11px] text-slate-700 font-semibold">Apersepsi &amp; Materi Interaktif</p>
+                  </div>
+                </div>
+                <span class="text-[#7C3AED] font-extrabold group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+
+              <button onclick="navigateTo('labmaya')" class="group flex items-center justify-between p-3.5 rounded-2xl bg-[#DCFCE7] hover:bg-[#BBF7D0] border border-[#86EFAC] transition text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-white text-[#10B981] font-display font-bold flex items-center justify-center shadow-xs">2</span>
+                  <div>
+                    <p class="font-display font-bold text-[#065F46] text-sm">MENGAPLIKASI</p>
+                    <p class="text-[11px] text-slate-700 font-semibold">Lab Maya &amp; Diskusi Kelompok</p>
+                  </div>
+                </div>
+                <span class="text-[#059669] font-extrabold group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+
+              <button onclick="navigateTo('kuis')" class="group flex items-center justify-between p-3.5 rounded-2xl bg-[#FCE7F3] hover:bg-[#FBCFE8] border border-[#F9A8D4] transition text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-white text-[#EC4899] font-display font-bold flex items-center justify-center shadow-xs">3</span>
+                  <div>
+                    <p class="font-display font-bold text-[#9D174D] text-sm">MEREFLEKSI</p>
+                    <p class="text-[11px] text-slate-700 font-semibold">Kuis 10 Soal &amp; Refleksi Diri</p>
+                  </div>
+                </div>
+                <span class="text-[#DB2777] font-extrabold group-hover:translate-x-1 transition-transform">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex justify-end pt-1">
+          <button onclick="navigateTo('apersepsi')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-sm shadow-md transition">
+            <span>Lanjut ke Apersepsi &amp; Pemantik</span>
+            <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 2. APERSEPSI DAN AKTIVITAS PEMANTIK                                 -->
+      <!-- =================================================================== -->
+      <section id="sec-apersepsi" class="section-view space-y-7">
+        <div class="rounded-3xl bg-white/95 border-2 border-[#FED7AA] p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FFEDD5] text-[#EA580C] mb-2">
+                🔍 TAHAP 1: PENGETAHUAN AWAL &amp; RASA INGIN TAHU
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">
+                Apersepsi &amp; Aktivitas Pemantik
+              </h2>
+            </div>
+
+            <div class="rounded-2xl bg-[#E0F2FE] border border-[#BAE6FD] px-4 py-3 flex items-center gap-3 max-w-md">
+              <span class="text-2xl animate-float-bot">🤖</span>
+              <p class="text-xs text-slate-700">
+                <strong>Robo-Math:</strong> "Klik 4 kartu memori aljabar di bawah ini untuk membaliknya dan menyegarkan ingatan kita!"
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Flip Cards Unsur Aljabar -->
+          <div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+              <span>🃏</span><span>Kartu Memori Unsur Aljabar (Klik untuk Membalik)</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="flip-card h-40" onclick="this.classList.toggle('flipped'); playTone('pop')">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front bg-[#E0F2FE] border-2 border-[#7DD3FC] p-5 flex flex-col justify-between">
+                    <span class="w-10 h-10 rounded-xl bg-white text-xl flex items-center justify-center shadow-xs">🔤</span>
+                    <div>
+                      <h4 class="font-display font-bold text-lg text-[#0369A1]">Variabel</h4>
+                      <p class="text-xs text-[#0284C7] font-bold">Klik untuk membalik ↻</p>
+                    </div>
+                  </div>
+                  <div class="flip-card-back bg-white border-2 border-[#0EA5E9] p-4 flex flex-col justify-center">
+                    <p class="text-[11px] font-extrabold text-[#0284C7] uppercase">Pengertian:</p>
+                    <p class="text-xs text-slate-700 mt-1">Huruf (<strong>x, y, p</strong>) yang mewakili bilangan yang nilainya belum diketahui.</p>
+                    <p class="text-xs font-extrabold text-[#0369A1] mt-2 bg-[#E0F2FE] px-2.5 py-1 rounded-lg">Contoh: Harga 1 buku = x</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flip-card h-40" onclick="this.classList.toggle('flipped'); playTone('pop')">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front bg-[#DCFCE7] border-2 border-[#86EFAC] p-5 flex flex-col justify-between">
+                    <span class="w-10 h-10 rounded-xl bg-white text-xl flex items-center justify-center shadow-xs">🔢</span>
+                    <div>
+                      <h4 class="font-display font-bold text-lg text-[#065F46]">Koefisien</h4>
+                      <p class="text-xs text-[#059669] font-bold">Klik untuk membalik ↻</p>
+                    </div>
+                  </div>
+                  <div class="flip-card-back bg-white border-2 border-[#10B981] p-4 flex flex-col justify-center">
+                    <p class="text-[11px] font-extrabold text-[#059669] uppercase">Pengertian:</p>
+                    <p class="text-xs text-slate-700 mt-1">Bilangan pengali yang berada tepat di depan variabel.</p>
+                    <p class="text-xs font-extrabold text-[#065F46] mt-2 bg-[#DCFCE7] px-2.5 py-1 rounded-lg">Contoh: Pada 3x, koefisien = 3</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flip-card h-40" onclick="this.classList.toggle('flipped'); playTone('pop')">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front bg-[#FFEDD5] border-2 border-[#FDBA74] p-5 flex flex-col justify-between">
+                    <span class="w-10 h-10 rounded-xl bg-white text-xl flex items-center justify-center shadow-xs">📌</span>
+                    <div>
+                      <h4 class="font-display font-bold text-lg text-[#9A3412]">Konstanta</h4>
+                      <p class="text-xs text-[#EA580C] font-bold">Klik untuk membalik ↻</p>
+                    </div>
+                  </div>
+                  <div class="flip-card-back bg-white border-2 border-[#F97316] p-4 flex flex-col justify-center">
+                    <p class="text-[11px] font-extrabold text-[#EA580C] uppercase">Pengertian:</p>
+                    <p class="text-xs text-slate-700 mt-1">Bilangan tetap yang berdiri sendiri tanpa memuat variabel.</p>
+                    <p class="text-xs font-extrabold text-[#9A3412] mt-2 bg-[#FFEDD5] px-2.5 py-1 rounded-lg">Contoh: Pada 3x + 4, konstanta = 4</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flip-card h-40" onclick="this.classList.toggle('flipped'); playTone('pop')">
+                <div class="flip-card-inner">
+                  <div class="flip-card-front bg-[#EDE9FE] border-2 border-[#C4B5FD] p-5 flex flex-col justify-between">
+                    <span class="w-10 h-10 rounded-xl bg-white text-xl flex items-center justify-center shadow-xs">❓</span>
+                    <div>
+                      <h4 class="font-display font-bold text-lg text-[#5B21B6]">Kalimat Terbuka</h4>
+                      <p class="text-xs text-[#7C3AED] font-bold">Klik untuk membalik ↻</p>
+                    </div>
+                  </div>
+                  <div class="flip-card-back bg-white border-2 border-[#8B5CF6] p-4 flex flex-col justify-center">
+                    <p class="text-[11px] font-extrabold text-[#7C3AED] uppercase">Pengertian:</p>
+                    <p class="text-xs text-slate-700 mt-1">Kalimat matematika yang masih memuat variabel sehingga belum pasti benar/salah.</p>
+                    <p class="text-xs font-extrabold text-[#5B21B6] mt-2 bg-[#EDE9FE] px-2.5 py-1 rounded-lg">Contoh: x + 5 = 12</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Situasi Kontekstual & Ruang Dugaan Awal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 rounded-3xl bg-white/95 border-2 border-[#BAE6FD] p-6 sm:p-7 shadow-sm space-y-5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#0284C7] text-xs font-extrabold">
+              <span>🏪</span><span>SITUASI KONTEKSTUAL KOPERASI SEKOLAH</span>
+            </span>
+            <h3 class="text-xl font-display font-bold text-slate-900">
+              Teka-Teki Struk Belanja Rina
+            </h3>
+
+            <!-- Ilustrasi SVG Belanja Koperasi -->
+            <div class="rounded-2xl bg-[#F8F7FF] border-2 border-[#DDD6FE] p-4">
+              <svg viewBox="0 0 480 190" class="w-full h-auto" role="img" aria-label="Ilustrasi 3 Buku Tulis dan 1 Pulpen Rp4.000 sama dengan Rp19.000">
+                <g transform="translate(18, 22)">
+                  <rect x="0" y="10" width="52" height="70" rx="10" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5" />
+                  <rect x="6" y="10" width="8" height="70" fill="#BAE6FD" />
+                  <text x="30" y="52" text-anchor="middle" fill="#0369A1" font-weight="800" font-size="18">?</text>
+                  <text x="26" y="98" text-anchor="middle" fill="#334155" font-weight="700" font-size="11">Buku 1</text>
+                </g>
+                <g transform="translate(80, 22)">
+                  <rect x="0" y="10" width="52" height="70" rx="10" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5" />
+                  <rect x="6" y="10" width="8" height="70" fill="#BAE6FD" />
+                  <text x="30" y="52" text-anchor="middle" fill="#0369A1" font-weight="800" font-size="18">?</text>
+                  <text x="26" y="98" text-anchor="middle" fill="#334155" font-weight="700" font-size="11">Buku 2</text>
+                </g>
+                <g transform="translate(142, 22)">
+                  <rect x="0" y="10" width="52" height="70" rx="10" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5" />
+                  <rect x="6" y="10" width="8" height="70" fill="#BAE6FD" />
+                  <text x="30" y="52" text-anchor="middle" fill="#0369A1" font-weight="800" font-size="18">?</text>
+                  <text x="26" y="98" text-anchor="middle" fill="#334155" font-weight="700" font-size="11">Buku 3</text>
+                </g>
+
+                <text x="212" y="68" text-anchor="middle" fill="#8B5CF6" font-weight="800" font-size="24">+</text>
+
+                <g transform="translate(228, 22)">
+                  <rect x="16" y="12" width="16" height="66" rx="7" fill="#FFEDD5" stroke="#F97316" stroke-width="2.5" />
+                  <polygon points="16,78 32,78 24,90" fill="#F97316" />
+                  <text x="24" y="108" text-anchor="middle" fill="#9A3412" font-weight="700" font-size="11">Pulpen</text>
+                  <text x="24" y="122" text-anchor="middle" fill="#EA580C" font-weight="800" font-size="11">Rp4.000</text>
+                </g>
+
+                <text x="294" y="68" text-anchor="middle" fill="#0EA5E9" font-weight="800" font-size="26">=</text>
+
+                <g transform="translate(316, 20)">
+                  <rect x="0" y="8" width="144" height="84" rx="14" fill="#DCFCE7" stroke="#10B981" stroke-width="2.5" />
+                  <text x="72" y="34" text-anchor="middle" fill="#059669" font-weight="800" font-size="11">🤖 STRUK KOPERASI</text>
+                  <text x="72" y="60" text-anchor="middle" fill="#065F46" font-weight="800" font-size="19">Rp19.000</text>
+                  <text x="72" y="78" text-anchor="middle" fill="#047857" font-weight="600" font-size="10">Total Pembayaran</text>
+                </g>
+
+                <text x="240" y="172" text-anchor="middle" fill="#5B21B6" font-weight="700" font-size="12">
+                  "Ketiga buku tulis memiliki merek dan harga satuan yang sama."
+                </text>
+              </svg>
+            </div>
+
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Saat jam istirahat, <strong>Rina</strong> membeli <strong>3 buku tulis</strong> dengan harga satuan yang sama dan <strong>1 pulpen</strong> seharga <strong>Rp4.000</strong> di Koperasi Sekolah. Total belanja Rina adalah <strong>Rp19.000</strong>.
+            </p>
+
+            <!-- Pertanyaan Terbuka HOTS -->
+            <div class="rounded-2xl bg-[#FEF9C3]/80 border border-[#FDE047] p-4 space-y-2">
+              <h4 class="font-extrabold text-[#854D0E] text-sm">🤔 Pertanyaan Pemantik (Berpikir Mandiri &amp; Kritis):</h4>
+              <ul class="list-disc list-inside text-xs text-slate-700 space-y-1.5">
+                <li>Bagaimana strategimu menemukan harga <strong>1 buku tulis</strong> tanpa menebak acak?</li>
+                <li>Jika harga 1 buku tulis dimisalkan huruf <strong>x</strong>, bagaimana bentuk persamaannya?</li>
+                <li>Mengapa harga pulpen (Rp4.000) perlu dikurangkan dulu dari Rp19.000 sebelum dibagi 3?</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Ruang Menuliskan Dugaan Awal & Diskusi Sebangku -->
+          <div class="lg:col-span-6 rounded-3xl bg-white/95 border-2 border-[#86EFAC] p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCFCE7] text-[#059669] text-xs font-extrabold">
+                <span>✍️</span><span>RUANG DUGAAN AWAL &amp; DISKUSI</span>
+              </span>
+              <h3 class="text-xl font-display font-bold text-slate-900">
+                Tuliskan Dugaan &amp; Catatan Diskusimu
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Belum ada jawaban salah di tahap ini! Berani mengajukan dugaan adalah langkah hebat untuk menemukan konsep sendiri.
+              </p>
+
+              <div class="space-y-3">
+                <div>
+                  <label for="apersepsi-model" class="block text-xs font-extrabold text-slate-700 mb-1">
+                    1. Dugaan Kalimat Matematika &amp; Harga 1 Buku Tulis:
+                  </label>
+                  <input type="text" id="apersepsi-model" placeholder="Contoh: 3x + 4000 = 19000, dugaan harga 1 buku = ..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2.5 text-sm focus:bg-white focus:border-[#8B5CF6] focus:outline-none" />
+                </div>
+
+                <div>
+                  <label for="apersepsi-reason" class="block text-xs font-extrabold text-slate-700 mb-1">
+                    2. Alasan &amp; Strategi Berpikirmu:
+                  </label>
+                  <textarea id="apersepsi-reason" rows="2" placeholder="Ceritakan urutan cara berpikirmu..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-sm focus:bg-white focus:border-[#8B5CF6] focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                  <label for="apersepsi-pair-note" class="block text-xs font-extrabold text-[#9D174D] mb-1">
+                    3. Catatan Diskusi dengan Teman Sebangku (Think-Pair-Share):
+                  </label>
+                  <textarea id="apersepsi-pair-note" rows="2" placeholder="Apakah strategi teman sebangkumu sama atau berbeda? Tuliskan di sini..." class="w-full rounded-xl bg-[#FCE7F3]/40 border border-[#FBCFE8] px-3.5 py-2 text-sm focus:bg-white focus:border-[#EC4899] focus:outline-none"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <button onclick="saveApperception()" class="w-full py-3.5 px-5 rounded-2xl bg-[#10B981] hover:bg-[#059669] text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <span>💾</span><span>Simpan Dugaan &amp; Catatan Diskusi</span>
+              </button>
+
+              <div id="apersepsi-feedback" class="hidden rounded-2xl bg-[#DCFCE7] border border-[#86EFAC] p-3.5 text-xs text-[#065F46]">
+                🤖 <strong>Robo-Math:</strong> "Keren! Dugaanmu tersimpan. Ayo kita buktikan konsepnya di bagian <strong>Materi Interaktif</strong> dan <strong>Lab Maya Robo-Balance</strong>!"
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="navigateTo('beranda')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-[#EDE9FE] text-slate-700 font-extrabold text-sm border border-[#DDD6FE] transition">
+            <span>←</span><span>Kembali ke Beranda</span>
+          </button>
+          <button onclick="navigateTo('materi')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-sm shadow-md transition">
+            <span>Lanjut ke Materi Interaktif</span><span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. MATERI PEMBELAJARAN INTERAKTIF (MEMAHAMI - 5 TAB + CEK CEPAT)    -->
+      <!-- =================================================================== -->
+      <section id="sec-materi" class="section-view space-y-7">
+        <div class="rounded-3xl bg-white/95 border-2 border-[#DDD6FE] p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#EDE9FE] text-[#7C3AED] mb-2">
+                📚 PENGALAMAN BELAJAR: MEMAHAMI KONSEP
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">
+                Materi Pembelajaran Interaktif PLSV
+              </h2>
+            </div>
+
+            <div class="rounded-2xl bg-[#DCFCE7] border border-[#86EFAC] px-4 py-3 flex items-center gap-3 max-w-md">
+              <span class="text-2xl animate-float-bot">🤖</span>
+              <p class="text-xs text-slate-700">
+                <strong>Robo-Math:</strong> "Buka 5 tab materi secara berurutan. Ada mini-game detektif dan simulasi langkah penyelesaian!"
+              </p>
+            </div>
+          </div>
+
+          <!-- Navigasi 5 Tab Materi -->
+          <div class="flex flex-wrap gap-2 border-b border-[#EDE9FE] pb-4">
+            <button onclick="switchMateriTab(1)" data-mtab="1" class="mtab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition border">1. Konsep &amp; Detektif PLSV</button>
+            <button onclick="switchMateriTab(2)" data-mtab="2" class="mtab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition border">2. Anatomi Unsur PLSV</button>
+            <button onclick="switchMateriTab(3)" data-mtab="3" class="mtab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition border">3. Prinsip Kesetaraan</button>
+            <button onclick="switchMateriTab(4)" data-mtab="4" class="mtab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition border">4. Contoh Kontekstual</button>
+            <button onclick="switchMateriTab(5)" data-mtab="5" class="mtab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold transition border">5. Rangkuman Inti</button>
+          </div>
+
+          <!-- TAB 1: KONSEP & MINI-GAME DETEKTIF PLSV -->
+          <div id="mtab-content-1" class="mtab-panel space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <h3 class="text-xl font-display font-bold text-slate-900">Pengertian Persamaan Linear Satu Variabel</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  <strong>Persamaan Linear Satu Variabel (PLSV)</strong> adalah kalimat terbuka yang memuat tanda hubung sama dengan (<strong>=</strong>) dan hanya memiliki <strong>satu jenis variabel</strong> berpangkat <strong>satu</strong>.
+                </p>
+
+                <div class="rounded-2xl bg-gradient-to-r from-[#EDE9FE] to-[#E0F2FE] border-2 border-[#DDD6FE] p-5">
+                  <p class="text-xs uppercase tracking-wider text-[#7C3AED] font-extrabold">Bentuk Umum PLSV</p>
+                  <div class="text-3xl font-display font-bold text-slate-900 my-1">ax + b = c</div>
+                  <p class="text-xs text-slate-700"><strong>x</strong> = variabel, <strong>a, b, c</strong> = bilangan nyata, dengan syarat <strong>a ≠ 0</strong>.</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 rounded-2xl bg-[#FFEDD5]/70 border-2 border-[#FDBA74] p-5 space-y-3">
+                <h4 class="font-extrabold text-[#9A3412] text-sm">✅ 3 Syarat Mutlak PLSV:</h4>
+                <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-[#FED7AA]">
+                  <span class="w-8 h-8 rounded-lg bg-[#E0F2FE] text-[#0284C7] font-extrabold flex items-center justify-center text-sm">=</span>
+                  <span class="text-xs text-slate-700">Memakai tanda sama dengan (<strong>=</strong>), bukan &lt;, &gt;, ≤, atau ≥.</span>
+                </div>
+                <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-[#FED7AA]">
+                  <span class="w-8 h-8 rounded-lg bg-[#DCFCE7] text-[#059669] font-extrabold flex items-center justify-center text-sm">1</span>
+                  <span class="text-xs text-slate-700">Hanya memiliki <strong>1 jenis variabel</strong> (misal <em>x</em> saja).</span>
+                </div>
+                <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-[#FED7AA]">
+                  <span class="w-8 h-8 rounded-lg bg-[#EDE9FE] text-[#7C3AED] font-extrabold flex items-center justify-center text-sm">x¹</span>
+                  <span class="text-xs text-slate-700">Pangkat tertinggi variabel adalah <strong>1</strong> (bukan x² atau x³).</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini-Game Detektif PLSV -->
+            <div class="rounded-2xl bg-[#E0F2FE]/60 border-2 border-[#BAE6FD] p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-display font-bold text-[#0369A1] text-base">🎮 Mini-Game Detektif PLSV</h4>
+                  <p class="text-xs text-slate-700">Bantu Robo-Math memilah kartu persamaan berikut: PLSV atau Bukan PLSV?</p>
+                </div>
+                <span id="classifier-score-badge" class="px-3 py-1 rounded-full bg-white text-[#0284C7] font-extrabold text-xs border border-[#BAE6FD]">
+                  Terjawab: 0 / 6
+                </span>
+              </div>
+              <div id="classifier-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: ANATOMI UNSUR PLSV INTERAKTIF -->
+          <div id="mtab-content-2" class="mtab-panel hidden space-y-6">
+            <div>
+              <h3 class="text-xl font-display font-bold text-slate-900">Anatomi Unsur-Unsur PLSV</h3>
+              <p class="text-sm text-slate-600 mt-1">Klik tombol unsur di bawah untuk menyorot bagian persamaannya!</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold text-slate-500 uppercase">Pilih Persamaan:</span>
+              <button onclick="setAnatomyEq(0)" id="ana-eq-0" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#8B5CF6] text-white">3x + 5 = 17</button>
+              <button onclick="setAnatomyEq(1)" id="ana-eq-1" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#EDE9FE] text-[#5B21B6]">4y − 6 = 10</button>
+            </div>
+
+            <div class="rounded-3xl bg-gradient-to-br from-[#EDE9FE]/60 to-[#E0F2FE]/60 border-2 border-[#DDD6FE] p-6 sm:p-10 text-center space-y-6">
+              <div id="anatomy-display" class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-3xl sm:text-5xl font-display font-bold"></div>
+
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="highlightAnatomy('koefisien')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#065F46] border border-[#86EFAC] transition">🔢 Koefisien</button>
+                <button onclick="highlightAnatomy('variabel')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0369A1] border border-[#7DD3FC] transition">🔤 Variabel</button>
+                <button onclick="highlightAnatomy('konstanta')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#9A3412] border border-[#FDBA74] transition">📌 Konstanta</button>
+                <button onclick="highlightAnatomy('ruaskiri')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#5B21B6] border border-[#C4B5FD] transition">⬅️ Ruas Kiri</button>
+                <button onclick="highlightAnatomy('ruaskanan')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#9D174D] border border-[#F9A8D4] transition">➡️ Ruas Kanan</button>
+              </div>
+
+              <div id="anatomy-explanation" class="max-w-2xl mx-auto rounded-2xl bg-white border border-[#DDD6FE] p-4 text-xs sm:text-sm text-slate-700 shadow-xs">
+                Klik salah satu tombol unsur di atas untuk melihat penjelasan Robo-Math!
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: PRINSIP KESETARAAN & ANIMASI LANGKAH -->
+          <div id="mtab-content-3" class="mtab-panel hidden space-y-6">
+            <div>
+              <h3 class="text-xl font-display font-bold text-slate-900">Prinsip Kesetaraan Timbangan</h3>
+              <p class="text-sm text-slate-600 mt-1">Setiap operasi di <strong>ruas kiri</strong> wajib diterapkan secara adil di <strong>ruas kanan</strong> agar tetap setimbang.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#E0F2FE]/60 border-2 border-[#BAE6FD] p-5 space-y-2">
+                <span class="px-2.5 py-1 rounded-lg bg-white text-[#0284C7] text-xs font-extrabold">Sifat 1: Tambah &amp; Kurang</span>
+                <h4 class="font-display font-bold text-slate-900 text-base">Menambah/Mengurangi Bilangan Sama</h4>
+                <div class="bg-white rounded-xl p-3 text-xs font-mono font-bold text-[#0369A1] border border-[#BAE6FD]">
+                  x + 4 = 9  →  x + 4 − 4 = 9 − 4  →  x = 5
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#DCFCE7]/60 border-2 border-[#86EFAC] p-5 space-y-2">
+                <span class="px-2.5 py-1 rounded-lg bg-white text-[#059669] text-xs font-extrabold">Sifat 2: Kali &amp; Bagi (≠ 0)</span>
+                <h4 class="font-display font-bold text-slate-900 text-base">Mengali/Membagi Bilangan Sama</h4>
+                <div class="bg-white rounded-xl p-3 text-xs font-mono font-bold text-[#065F46] border border-[#86EFAC]">
+                  3x = 15  →  3x ÷ 3 = 15 ÷ 3  →  x = 5
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#F8F7FF] border-2 border-[#DDD6FE] p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-display font-bold text-slate-900 text-base">
+                  🎬 Animasi Langkah Penyelesaian: <span class="text-[#8B5CF6]">2x + 3 = 11</span>
+                </h4>
+                <div class="flex gap-2">
+                  <button onclick="resetStepDemo()" class="px-3 py-1.5 rounded-xl bg-white border border-[#DDD6FE] text-xs font-extrabold text-slate-700 hover:bg-[#EDE9FE]">🔄 Ulang</button>
+                  <button onclick="nextStepDemo()" id="step-demo-btn" class="px-4 py-1.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-xs font-extrabold text-white shadow-xs">▶️ Langkah Berikutnya</button>
+                </div>
+              </div>
+              <div id="step-demo-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: CONTOH SOAL KONTEKSTUAL BERTAHAP -->
+          <div id="mtab-content-4" class="mtab-panel hidden space-y-6">
+            <div>
+              <h3 class="text-xl font-display font-bold text-slate-900">Contoh Soal Kontekstual Bertahap</h3>
+              <p class="text-sm text-slate-600 mt-1">Klik tombol <strong>"Tampilkan Langkah Berikutnya"</strong> untuk membedah setiap soal bersama Robo-Math.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5" id="worked-examples-grid"></div>
+          </div>
+
+          <!-- TAB 5: RANGKUMAN INTI -->
+          <div id="mtab-content-5" class="mtab-panel hidden space-y-5">
+            <h3 class="text-xl font-display font-bold text-slate-900">🌍 Rangkuman Inti &amp; Penerapan Sehari-hari</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-[#E0F2FE]/60 border-2 border-[#BAE6FD] p-5 space-y-1.5">
+                <h4 class="font-display font-bold text-[#0369A1]">1. Konsep Inti PLSV</h4>
+                <p class="text-xs sm:text-sm text-slate-700">Persamaan bertanda <strong>(=)</strong> dengan tepat <strong>1 variabel berpangkat 1</strong>. Bentuk umum: <strong>ax + b = c</strong> (a ≠ 0).</p>
+              </div>
+              <div class="rounded-2xl bg-[#DCFCE7]/60 border-2 border-[#86EFAC] p-5 space-y-1.5">
+                <h4 class="font-display font-bold text-[#065F46]">2. Prinsip Kesetaraan</h4>
+                <p class="text-xs sm:text-sm text-slate-700">Perlakukan kedua ruas secara adil (+, −, ×, ÷ bilangan sama) hingga variabel berdiri sendiri di satu ruas.</p>
+              </div>
+              <div class="rounded-2xl bg-[#FFEDD5]/60 border-2 border-[#FDBA74] p-5 space-y-1.5">
+                <h4 class="font-display font-bold text-[#9A3412]">3. Langkah Pemodelan</h4>
+                <p class="text-xs sm:text-sm text-slate-700">Tentukan hal yang ditanya → Misalkan <em>x</em> → Susun persamaan → Hitung nilai <em>x</em> → Cek kembali ke cerita.</p>
+              </div>
+              <div class="rounded-2xl bg-[#FCE7F3]/60 border-2 border-[#F9A8D4] p-5 space-y-1.5">
+                <h4 class="font-display font-bold text-[#9D174D]">4. Manfaat Nyata</h4>
+                <p class="text-xs sm:text-sm text-slate-700">Menghitung harga satuan paket barang, kuota internet, tarif transportasi, tabungan kelas, dan keliling taman.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CEK PEMAHAMAN CEPAT (3 PERTANYAAN) -->
+        <div class="rounded-3xl bg-white/95 border-2 border-[#FEF08A] p-6 sm:p-7 shadow-sm space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-[#FEF9C3] border border-[#FDE047] text-xl flex items-center justify-center">⚡</span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900">Cek Pemahaman Cepat</h3>
+              <p class="text-xs text-slate-600">Uji pemahaman singkatmu sebelum masuk ke Laboratorium Maya!</p>
+            </div>
+          </div>
+          <div id="quick-check-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="navigateTo('apersepsi')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-[#EDE9FE] text-slate-700 font-extrabold text-sm border border-[#DDD6FE] transition">
+            <span>←</span><span>Kembali ke Apersepsi</span>
+          </button>
+          <button onclick="navigateTo('labmaya')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#10B981] hover:bg-[#059669] text-white font-extrabold text-sm shadow-md transition">
+            <span>Lanjut ke Lab Maya Robo-Balance</span><span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. LABORATORIUM MAYA (ROBO-BALANCE VIRTUAL LAB)                     -->
+      <!-- =================================================================== -->
+      <section id="sec-labmaya" class="section-view space-y-7">
+        <div class="rounded-3xl bg-white/95 border-2 border-[#86EFAC] p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#DCFCE7] pb-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#DCFCE7] text-[#059669] mb-2">
+                ⚖️ PENGALAMAN BELAJAR: MENGAPLIKASI &amp; EKSPERIMEN
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">
+                Laboratorium Maya: Robo-Balance Timbangan Aljabar
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                <strong>Tujuan Eksperimen:</strong> Membuktikan prinsip kesetaraan kedua ruas dan menemukan nilai <strong>x</strong> dengan menyisakan tepat <strong>1 kotak x</strong> dalam keadaan setimbang.
+              </p>
+            </div>
+
+            <button onclick="toggleLabGuide()" class="self-start px-4 py-2.5 rounded-xl bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#0284C7] text-xs font-extrabold border border-[#BAE6FD] transition">
+              📖 Petunjuk Penggunaan
+            </button>
+          </div>
+
+          <div id="lab-guide-box" class="rounded-2xl bg-[#E0F2FE]/70 border border-[#BAE6FD] p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+            <p class="font-extrabold text-[#0369A1]">Petunjuk Eksperimen Robo-Balance:</p>
+            <ol class="list-decimal list-inside space-y-1">
+              <li>Pilih <strong>Level Soal</strong> (1–4) atau gunakan <strong>Mode Kustom</strong> untuk mengatur persamaan sendiri.</li>
+              <li>Kotak lavender (<strong class="text-[#7C3AED]">x</strong>) adalah variabel, dan koin kuning (<strong class="text-[#CA8A04]">1</strong>) adalah beban satuan.</li>
+              <li>Gunakan tombol <strong>Operasi Adil Kedua Ruas</strong> (<code>+1</code>, <code>-1</code>, <code>+x</code>, <code>-x</code>, <code>÷2</code>, <code>÷3</code>) sampai tersisa tepat <strong>1 kotak x</strong>.</li>
+              <li>Coba tombol <strong>Uji Tidak Adil</strong> untuk mengamati timbangan miring saat hanya satu ruas yang diubah. Setiap langkah terekam otomatis di Tabel Pengamatan!</li>
+            </ol>
+          </div>
+
+          <!-- Pemilih Level & Mode Kustom -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold text-slate-500 uppercase mr-1">Pilih Level:</span>
+              <button onclick="loadLabPreset(1, 4, 0, 9, 'Level 1')" class="lab-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#8B5CF6] text-white shadow-xs">Level 1: x + 4 = 9</button>
+              <button onclick="loadLabPreset(2, 3, 0, 11, 'Level 2')" class="lab-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#F8F7FF] hover:bg-[#EDE9FE] text-slate-700 border border-[#DDD6FE]">Level 2: 2x + 3 = 11</button>
+              <button onclick="loadLabPreset(2, 4, 1, 9, 'Level 3')" class="lab-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#F8F7FF] hover:bg-[#EDE9FE] text-slate-700 border border-[#DDD6FE]">Level 3: 2x + 4 = x + 9</button>
+              <button onclick="loadLabPreset(3, 2, 0, 11, 'Level 4')" class="lab-preset-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#F8F7FF] hover:bg-[#EDE9FE] text-slate-700 border border-[#DDD6FE]">Level 4: 3x + 2 = 11</button>
+              <button onclick="toggleCustomLab()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#EA580C] border border-[#FDBA74]">⚙️ Mode Kustom</button>
+            </div>
+
+            <div id="lab-custom-panel" class="hidden rounded-2xl bg-[#FFEDD5]/70 border border-[#FDBA74] p-4">
+              <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <span class="font-extrabold text-[#9A3412]">Atur Persamaan:</span>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="cust-lx" min="0" max="5" value="2" class="w-14 px-2 py-1.5 rounded-lg border border-[#FDBA74] text-center font-extrabold bg-white">
+                  <span class="font-extrabold">x +</span>
+                  <input type="number" id="cust-l1" min="0" max="15" value="2" class="w-14 px-2 py-1.5 rounded-lg border border-[#FDBA74] text-center font-extrabold bg-white">
+                </div>
+                <span class="font-extrabold text-lg text-[#EA580C]">=</span>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="cust-rx" min="0" max="5" value="0" class="w-14 px-2 py-1.5 rounded-lg border border-[#FDBA74] text-center font-extrabold bg-white">
+                  <span class="font-extrabold">x +</span>
+                  <input type="number" id="cust-r1" min="0" max="20" value="8" class="w-14 px-2 py-1.5 rounded-lg border border-[#FDBA74] text-center font-extrabold bg-white">
+                </div>
+                <button onclick="applyCustomLab()" class="px-4 py-1.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-xs shadow-xs">Terapkan</button>
+              </div>
+              <p class="text-[11px] text-[#9A3412] mt-1.5">*Pastikan solusi x berupa bilangan bulat positif (misal: 2x + 2 = 8 → x = 3).</p>
+            </div>
+          </div>
+
+          <!-- Kanvas SVG Timbangan & Panel Kontrol -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 rounded-3xl bg-gradient-to-b from-[#E0F2FE]/80 via-[#EDE9FE]/50 to-[#DCFCE7]/70 border-2 border-[#BAE6FD] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2 z-10">
+                <div class="bg-white/95 px-3.5 py-1.5 rounded-xl border border-[#DDD6FE] shadow-xs">
+                  <span class="text-xs font-bold text-slate-500">Persamaan: </span>
+                  <span id="lab-current-eq-text" class="text-sm sm:text-base font-display font-bold text-[#7C3AED]">x + 4 = 9</span>
+                </div>
+                <div id="lab-balance-badge" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#DCFCE7] text-[#059669] border border-[#86EFAC]">
+                  ⚖️ SETIMBANG
+                </div>
+              </div>
+
+              <div class="my-2 z-10">
+                <svg id="virtual-scale-svg" viewBox="0 0 600 325" class="w-full h-auto max-h-[325px]" role="img" aria-label="Simulasi Timbangan Aljabar Robo-Balance">
+                  <rect x="200" y="286" width="200" height="18" rx="9" fill="#DDD6FE" stroke="#8B5CF6" stroke-width="2" />
+                  <rect x="235" y="272" width="130" height="15" rx="7" fill="#BAE6FD" stroke="#0EA5E9" stroke-width="2" />
+                  <rect x="290" y="115" width="20" height="158" rx="9" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5" />
+
+                  <g id="scale-beam-group">
+                    <rect x="115" y="110" width="370" height="11" rx="5.5" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2.5" />
+
+                    <g id="scale-left-pan-group">
+                      <line x1="140" y1="115" x2="95" y2="195" stroke="#8B5CF6" stroke-width="2.5" />
+                      <line x1="140" y1="115" x2="185" y2="195" stroke="#8B5CF6" stroke-width="2.5" />
+                      <path d="M68 195 Q140 222 212 195 Z" fill="#BAE6FD" stroke="#0EA5E9" stroke-width="2.5" />
+                      <text x="140" y="234" text-anchor="middle" fill="#0369A1" font-size="11" font-weight="800">RUAS KIRI</text>
+                      <g id="lab-left-items"></g>
+                    </g>
+
+                    <g id="scale-right-pan-group">
+                      <line x1="460" y1="115" x2="415" y2="195" stroke="#10B981" stroke-width="2.5" />
+                      <line x1="460" y1="115" x2="505" y2="195" stroke="#10B981" stroke-width="2.5" />
+                      <path d="M388 195 Q460 222 532 195 Z" fill="#86EFAC" stroke="#10B981" stroke-width="2.5" />
+                      <text x="460" y="234" text-anchor="middle" fill="#065F46" font-size="11" font-weight="800">RUAS KANAN</text>
+                      <g id="lab-right-items"></g>
+                    </g>
+                  </g>
+
+                  <!-- Kepala Mini Robo-Math sebagai Poros -->
+                  <rect x="276" y="92" width="48" height="40" rx="14" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5" />
+                  <rect x="282" y="98" width="36" height="26" rx="9" fill="#DCFCE7" />
+                  <circle cx="293" cy="110" r="3" fill="#0F172A" class="robot-eye" />
+                  <circle cx="307" cy="110" r="3" fill="#0F172A" class="robot-eye" />
+                  <path d="M295 117 Q300 121 305 117" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <div id="lab-status-message" class="z-10 rounded-2xl bg-white/95 border border-[#DDD6FE] px-4 py-3 text-xs sm:text-sm text-center text-slate-700 shadow-xs">
+                🤖 <strong>Robo-Math:</strong> Gunakan tombol operasi adil di kanan hingga tersisa tepat <strong>1 kotak x</strong>!
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-3xl bg-[#F8F7FF] border-2 border-[#DDD6FE] p-5 flex flex-col justify-between space-y-5">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display font-bold text-slate-900 text-base">🎛️ Panel Kendali Robo-Balance</h3>
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-[#DDD6FE] text-xs font-extrabold text-[#7C3AED]">
+                    Langkah: <span id="lab-step-count">0</span>
+                  </span>
+                </div>
+
+                <div class="space-y-2">
+                  <p class="text-xs font-extrabold text-[#059669] uppercase tracking-wider">1. Operasi Adil Kedua Ruas:</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="applyLabOp('add1')" class="py-2.5 px-3 rounded-xl bg-[#FEF9C3] hover:bg-[#FEF08A] border border-[#FDE047] text-xs font-extrabold text-[#854D0E] transition">➕ Tambah 1 (+1)</button>
+                    <button onclick="applyLabOp('sub1')" class="py-2.5 px-3 rounded-xl bg-[#FEF9C3] hover:bg-[#FEF08A] border border-[#FDE047] text-xs font-extrabold text-[#854D0E] transition">➖ Kurangi 1 (−1)</button>
+                    <button onclick="applyLabOp('addX')" class="py-2.5 px-3 rounded-xl bg-[#EDE9FE] hover:bg-[#DDD6FE] border border-[#C4B5FD] text-xs font-extrabold text-[#5B21B6] transition">➕ Tambah x (+x)</button>
+                    <button onclick="applyLabOp('subX')" class="py-2.5 px-3 rounded-xl bg-[#EDE9FE] hover:bg-[#DDD6FE] border border-[#C4B5FD] text-xs font-extrabold text-[#5B21B6] transition">➖ Kurangi x (−x)</button>
+                    <button onclick="applyLabOp('div2')" class="py-2.5 px-3 rounded-xl bg-[#DCFCE7] hover:bg-[#BBF7D0] border border-[#86EFAC] text-xs font-extrabold text-[#065F46] transition">➗ Bagi 2 (÷ 2)</button>
+                    <button onclick="applyLabOp('div3')" class="py-2.5 px-3 rounded-xl bg-[#DCFCE7] hover:bg-[#BBF7D0] border border-[#86EFAC] text-xs font-extrabold text-[#065F46] transition">➗ Bagi 3 (÷ 3)</button>
+                  </div>
+                </div>
+
+                <div class="space-y-2 pt-2 border-t border-[#DDD6FE]">
+                  <p class="text-xs font-extrabold text-[#EA580C] uppercase tracking-wider">2. Uji Ketidakadilan (1 Ruas Saja):</p>
+                  <button onclick="applyLabOp('unfairLeft1')" class="w-full py-2.5 px-3 rounded-xl bg-[#FFEDD5] hover:bg-[#FED7AA] border border-[#FDBA74] text-xs font-extrabold text-[#9A3412] transition">
+                    ⚠️ Tambah +1 Hanya di Ruas Kiri
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-2">
+                <button onclick="undoLabOp()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-[#DDD6FE] text-xs font-extrabold text-slate-700 transition">↩️ Batalkan</button>
+                <button onclick="resetLab()" class="py-2.5 px-3 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-extrabold transition">🔄 Ulangi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Pengamatan Otomatis (Merekam Setiap Langkah Operasi) -->
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-display font-bold text-slate-900 flex items-center gap-2">
+                <span>📋</span><span>Tabel Pengamatan Langkah Eksperimen</span>
+              </h3>
+              <span class="text-xs text-slate-500 font-bold">Merekam otomatis setiap operasi yang kamu lakukan!</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border-2 border-[#DDD6FE]">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#EDE9FE] text-[#5B21B6] font-extrabold border-b border-[#DDD6FE]">
+                    <th class="py-3 px-4">Langkah</th>
+                    <th class="py-3 px-4">Operasi Dilakukan</th>
+                    <th class="py-3 px-4">Hasil Persamaan</th>
+                    <th class="py-3 px-4">Status Timbangan</th>
+                  </tr>
+                </thead>
+                <tbody id="lab-observation-tbody" class="divide-y divide-[#EDE9FE] bg-white">
+                  <tr>
+                    <td colspan="4" class="py-5 px-4 text-center text-slate-400 italic">
+                      Mulai tekan tombol operasi di panel kendali untuk merekam pengamatan!
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pertanyaan Analisis & Kesimpulan Eksperimen -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+            <div class="rounded-2xl bg-[#E0F2FE]/60 border border-[#BAE6FD] p-5 space-y-3">
+              <h4 class="font-display font-bold text-[#0369A1] text-base">🔬 Pertanyaan Analisis</h4>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <p class="font-bold text-slate-700 mb-1">1. Apa yang terjadi saat kamu hanya menambah +1 di ruas kiri?</p>
+                  <input type="text" id="lab-q1" placeholder="Tuliskan hasil pengamatanmu..." class="w-full rounded-xl border border-[#BAE6FD] px-3 py-2 bg-white focus:outline-none">
+                </div>
+                <div>
+                  <p class="font-bold text-slate-700 mb-1">2. Pada 2x + 3 = 11, mengapa kita mengurangi 3 dulu sebelum membagi 2?</p>
+                  <input type="text" id="lab-q2" placeholder="Tuliskan alasan logismu..." class="w-full rounded-xl border border-[#BAE6FD] px-3 py-2 bg-white focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#DCFCE7]/60 border border-[#86EFAC] p-5 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <h4 class="font-display font-bold text-[#065F46] text-base">💡 Kesimpulan Eksperimen</h4>
+                <textarea id="lab-conclusion" rows="3" placeholder="Berdasarkan percobaan Robo-Balance, saya menyimpulkan bahwa..." class="w-full rounded-xl border border-[#86EFAC] px-3 py-2 text-xs bg-white focus:outline-none"></textarea>
+              </div>
+              <button onclick="saveLabAnalysis()" class="w-full py-2.5 px-4 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white font-extrabold text-xs shadow-xs transition">
+                💾 Simpan Analisis &amp; Kesimpulan Lab
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="navigateTo('materi')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-[#EDE9FE] text-slate-700 font-extrabold text-sm border border-[#DDD6FE] transition">
+            <span>←</span><span>Kembali ke Materi</span>
+          </button>
+          <button onclick="navigateTo('diskusi')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-sm shadow-md transition">
+            <span>Lanjut ke Diskusi Kelompok</span><span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. DISKUSI DAN EKSPLORASI KELOMPOK                                  -->
+      <!-- =================================================================== -->
+      <section id="sec-diskusi" class="section-view space-y-7">
+        <div class="rounded-3xl bg-white/95 border-2 border-[#FBCFE8] p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#FCE7F3] pb-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FCE7F3] text-[#DB2777] mb-2">
+                💬 KOLABORASI &amp; PEMECAHAN MASALAH NYATA
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">
+                Diskusi &amp; Eksplorasi Kelompok
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="selectCaseStudy(1)" id="case-btn-1" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#8B5CF6] text-white shadow-xs">🎒 Kasus 1: Paket Alat Tulis</button>
+              <button onclick="selectCaseStudy(2)" id="case-btn-2" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#F8F7FF] hover:bg-[#EDE9FE] text-slate-700 border border-[#DDD6FE]">💰 Kasus 2: Tabungan Kelas</button>
+            </div>
+          </div>
+
+          <div id="case-study-card" class="rounded-2xl bg-gradient-to-br from-[#E0F2FE]/70 to-[#EDE9FE]/70 border-2 border-[#BAE6FD] p-5 sm:p-6 space-y-3"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <h3 class="text-lg font-display font-bold text-slate-900">📝 Lembar Penyelidikan Kelompok</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1">Nama Kelompok:</label>
+                  <input type="text" id="disc-group-name" placeholder="Contoh: Kelompok Robo-Alpha" class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-sm focus:bg-white focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1">Anggota Kelompok:</label>
+                  <input type="text" id="disc-members" placeholder="Contoh: Rina, Budi, Sari" class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-sm focus:bg-white focus:outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">1. Dugaan Awal Kelompok:</label>
+                <input type="text" id="disc-hypothesis" placeholder="Perkiraan jawaban kelompok kami adalah..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-sm focus:bg-white focus:outline-none">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1">2. Pemisalan Variabel (x):</label>
+                  <input type="text" id="disc-var" placeholder="Misal: x = harga 1 buku / tabungan per minggu" class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-sm focus:bg-white focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-700 mb-1">3. Model Persamaan PLSV:</label>
+                  <input type="text" id="disc-equation" placeholder="Contoh: 4x + 6000 = 26000" class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-sm font-mono focus:bg-white focus:outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">4. Strategi &amp; Langkah Penyelesaian:</label>
+                <textarea id="disc-steps" rows="3" placeholder="Tuliskan langkah sistematis dan alasan kelompokmu..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-sm focus:bg-white focus:outline-none"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">5. Kesimpulan Akhir:</label>
+                <input type="text" id="disc-conclusion" placeholder="Jadi, hasil akhir dari permasalahan tersebut adalah..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-sm focus:bg-white focus:outline-none">
+              </div>
+
+              <button onclick="generatePresentationCard()" class="w-full py-3.5 px-5 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <span>🎤</span><span>Buat Kartu Presentasi Kelompok</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="rounded-2xl bg-[#FEF9C3]/80 border border-[#FDE047] p-5 space-y-2.5">
+                <h4 class="font-display font-bold text-[#854D0E] text-sm">🗣️ Pertanyaan Menanggapi Kelompok Lain</h4>
+                <ul class="list-disc list-inside text-xs text-slate-700 space-y-1.5">
+                  <li><em>"Mengapa kelompok kalian memilih besaran tersebut sebagai variabel x?"</em></li>
+                  <li><em>"Adakah cara lain menyusun persamaannya dengan hasil akhir yang sama?"</em></li>
+                  <li><em>"Bagaimana pembuktian bahwa jawaban kalian cocok dengan cerita soal?"</em></li>
+                </ul>
+              </div>
+
+              <div class="rounded-2xl bg-[#DCFCE7]/70 border border-[#86EFAC] p-5 space-y-3">
+                <h4 class="font-display font-bold text-[#065F46] text-sm">💬 Kolom Tanggapan untuk Kelompok Lain</h4>
+                <textarea id="disc-peer-feedback" rows="4" placeholder="Tuliskan pertanyaan atau apresiasi kelompokmu untuk kelompok penyaji..." class="w-full rounded-xl border border-[#86EFAC] px-3.5 py-2.5 text-xs bg-white focus:outline-none"></textarea>
+                <button onclick="savePeerFeedback()" class="w-full py-2.5 px-4 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white font-extrabold text-xs transition">
+                  💾 Simpan Tanggapan Kelompok
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="navigateTo('labmaya')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-[#EDE9FE] text-slate-700 font-extrabold text-sm border border-[#DDD6FE] transition">
+            <span>←</span><span>Kembali ke Lab Maya</span>
+          </button>
+          <button onclick="navigateTo('kuis')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-sm shadow-md transition">
+            <span>Lanjut ke Kuis Interaktif (10 Soal)</span><span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 6. KUIS INTERAKTIF: SATU SOAL SATU HALAMAN (ONE QUESTION PER PAGE)  -->
+      <!-- =================================================================== -->
+      <section id="sec-kuis" class="section-view space-y-7">
+        <div class="rounded-3xl bg-white/95 border-2 border-[#FEF08A] p-6 sm:p-8 shadow-sm space-y-6">
+
+          <!-- Header Kuis & Progress Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#FEF9C3] pb-5">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FEF9C3] text-[#CA8A04] mb-2">
+                🎯 EVALUASI INTERAKTIF • 1 SOAL PER HALAMAN
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">
+                Kuis Interaktif Robo-Math
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-2xl bg-[#E0F2FE] border border-[#BAE6FD] text-center">
+                <p class="text-[10px] font-extrabold text-[#0284C7] uppercase">Status</p>
+                <p id="quiz-step-indicator" class="text-sm font-display font-bold text-slate-900">Soal 1 dari 10</p>
+              </div>
+              <button onclick="resetQuiz()" class="px-4 py-3 rounded-2xl bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#6D28D9] text-xs font-extrabold border border-[#DDD6FE] transition">
+                🔄 Ulangi Kuis
+              </button>
+            </div>
+          </div>
+
+          <!-- Bilah Kemajuan Kuis & Navigasi Nomor 1 s.d. 10 -->
+          <div id="quiz-stepper-header" class="space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-extrabold text-slate-600">
+                <span>Progres Pengerjaan Kuis</span>
+                <span id="quiz-answered-text" class="text-[#7C3AED]">0 / 10 Terjawab</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[#F1F5F9] border border-[#DDD6FE] overflow-hidden p-0.5">
+                <div id="quiz-progress-fill" class="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#10B981] transition-all duration-400" style="width: 10%"></div>
+              </div>
+            </div>
+
+            <!-- Deretan Tombol Nomor Soal 1-10 -->
+            <div id="quiz-number-pills" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+          </div>
+
+          <!-- CONTAINER KARTU SOAL TUNGGAL (1 SOAL PER HALAMAN) -->
+          <div id="quiz-single-card-wrapper">
+            <div id="quiz-single-card" class="rounded-3xl bg-[#F8F7FF] border-2 border-[#DDD6FE] p-5 sm:p-7 space-y-5 shadow-xs"></div>
+
+            <!-- Tombol Navigasi Bawah Kartu Soal -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-5">
+              <button
+                id="quiz-prev-btn"
+                onclick="goToQuizQuestion(appState.quizCurrentIdx - 1)"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-[#EDE9FE] text-slate-700 font-extrabold text-sm border-2 border-[#DDD6FE] transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <span>←</span><span>Soal Sebelumnya</span>
+              </button>
+
+              <div class="flex items-center gap-2.5">
+                <button
+                  id="quiz-finish-btn"
+                  onclick="showQuizResultPage()"
+                  class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#0EA5E9] hover:from-[#059669] hover:to-[#0284C7] text-white font-display font-bold text-sm shadow-md transition"
+                >
+                  <span>🏆</span><span>Lihat Hasil &amp; Skor Akhir</span>
+                </button>
+
+                <button
+                  id="quiz-next-btn"
+                  onclick="goToQuizQuestion(appState.quizCurrentIdx + 1)"
+                  class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-sm shadow-md transition"
+                >
+                  <span>Soal Selanjutnya</span><span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- HALAMAN HASIL AKHIR KUIS (TERSEMBUNYI HINGGA TOMBOL LIHAT HASIL DIKLIK) -->
+          <div id="quiz-result-page" class="hidden space-y-6">
+            <div class="rounded-3xl bg-gradient-to-br from-[#EDE9FE] via-[#E0F2FE] to-[#DCFCE7] border-2 border-[#8B5CF6] p-6 sm:p-8 shadow-md">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- Ekspresi SVG Robo-Math Hasil Kuis -->
+                <div class="md:col-span-4 flex flex-col items-center">
+                  <div id="quiz-result-robot-svg" class="w-36 h-36 animate-float-bot"></div>
+                  <span class="mt-2 px-3 py-1 rounded-full bg-white text-[#7C3AED] text-xs font-extrabold border border-[#DDD6FE]">
+                    Laporan Robo-Math
+                  </span>
+                </div>
+
+                <!-- Skor & Motivasi -->
+                <div class="md:col-span-8 space-y-4 text-center md:text-left">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-[#DDD6FE] text-[#7C3AED] text-xs font-extrabold uppercase">
+                    🏆 HASIL AKHIR KUIS PLSV
+                  </span>
+                  <h3 class="text-3xl sm:text-4xl font-display font-bold text-slate-900">
+                    Skor Akhir: <span id="quiz-final-score" class="text-[#7C3AED]">0</span> / 100
+                  </h3>
+                  <p id="quiz-motivation-msg" class="text-sm text-slate-700 leading-relaxed"></p>
+
+                  <!-- Kartu Statistik Pastel -->
+                  <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto md:mx-0">
+                    <div class="rounded-2xl bg-white/95 border-2 border-[#86EFAC] p-3.5 text-center">
+                      <p class="text-xs font-extrabold text-[#059669]">✅ Jawaban Benar</p>
+                      <p id="quiz-correct-count" class="text-2xl font-display font-bold text-slate-900 mt-0.5">0</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/95 border-2 border-[#F9A8D4] p-3.5 text-center">
+                      <p class="text-xs font-extrabold text-[#DB2777]">❌ Jawaban Salah</p>
+                      <p id="quiz-wrong-count" class="text-2xl font-display font-bold text-slate-900 mt-0.5">0</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ringkasan Nomor Soal (Klik untuk Meninjau Ulang) -->
+            <div class="rounded-2xl bg-[#F8F7FF] border-2 border-[#DDD6FE] p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-display font-bold text-slate-900 text-base">📋 Ringkasan Jawaban per Nomor</h4>
+                <span class="text-xs text-slate-500 font-bold">Klik nomor soal untuk meninjau ulang pembahasan!</span>
+              </div>
+              <div id="quiz-review-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+            </div>
+
+            <!-- Tombol Aksi Hasil Kuis -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button onclick="resetQuiz()" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-[#EDE9FE] text-[#6D28D9] font-extrabold text-sm border-2 border-[#DDD6FE] transition">
+                🔄 Ulangi Kuis (Kembali ke Soal 1)
+              </button>
+              <button onclick="navigateTo('refleksi')" class="px-6 py-3.5 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-sm shadow-md transition">
+                Lanjut ke Refleksi &amp; Penutup →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah Antar Bab -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="navigateTo('diskusi')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-[#EDE9FE] text-slate-700 font-extrabold text-sm border border-[#DDD6FE] transition">
+            <span>←</span><span>Kembali ke Diskusi</span>
+          </button>
+          <button onclick="navigateTo('refleksi')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-extrabold text-sm shadow-md transition">
+            <span>Lanjut ke Refleksi &amp; Penutup</span><span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 7. REFLEKSI PEMBELAJARAN, RANGKUMAN & PENUTUP                       -->
+      <!-- =================================================================== -->
+      <section id="sec-refleksi" class="section-view space-y-7">
+        <div class="rounded-3xl bg-white/95 border-2 border-[#BAE6FD] p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#E0F2FE] text-[#0284C7] mb-2">
+              🌱 PENGALAMAN BELAJAR: MEREFLEKSI PROSES &amp; HASIL
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">
+              Refleksi Pembelajaran
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Evaluasi perjalanan belajarmu hari ini dengan jujur bersama Robo-Math.
+            </p>
+          </div>
+
+          <!-- 1. Pilihan 5 Emoji Perasaan Interaktif -->
+          <div class="space-y-3">
+            <h3 class="text-base font-display font-bold text-slate-900">1. Bagaimana perasaanmu setelah belajar PLSV hari ini?</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <button onclick="selectMood('Sangat Senang 🤩')" data-mood="Sangat Senang 🤩" class="mood-btn p-3.5 rounded-2xl border-2 border-[#DDD6FE] bg-[#F8F7FF] text-center transition space-y-1">
+                <span class="text-3xl block">🤩</span>
+                <span class="text-xs font-extrabold text-slate-800 block">Sangat Senang</span>
+              </button>
+              <button onclick="selectMood('Senang & Paham 😊')" data-mood="Senang & Paham 😊" class="mood-btn p-3.5 rounded-2xl border-2 border-[#DDD6FE] bg-[#F8F7FF] text-center transition space-y-1">
+                <span class="text-3xl block">😊</span>
+                <span class="text-xs font-extrabold text-slate-800 block">Senang &amp; Paham</span>
+              </button>
+              <button onclick="selectMood('Cukup Paham 🙂')" data-mood="Cukup Paham 🙂" class="mood-btn p-3.5 rounded-2xl border-2 border-[#DDD6FE] bg-[#F8F7FF] text-center transition space-y-1">
+                <span class="text-3xl block">🙂</span>
+                <span class="text-xs font-extrabold text-slate-800 block">Cukup Paham</span>
+              </button>
+              <button onclick="selectMood('Masih Penasaran 🤔')" data-mood="Masih Penasaran 🤔" class="mood-btn p-3.5 rounded-2xl border-2 border-[#DDD6FE] bg-[#F8F7FF] text-center transition space-y-1">
+                <span class="text-3xl block">🤔</span>
+                <span class="text-xs font-extrabold text-slate-800 block">Masih Penasaran</span>
+              </button>
+              <button onclick="selectMood('Perlu Latihan Lagi 😅')" data-mood="Perlu Latihan Lagi 😅" class="mood-btn p-3.5 rounded-2xl border-2 border-[#DDD6FE] bg-[#F8F7FF] text-center transition space-y-1 col-span-2 sm:col-span-1">
+                <span class="text-3xl block">😅</span>
+                <span class="text-xs font-extrabold text-slate-800 block">Perlu Latihan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Skala Pemahaman (Slider 1–5) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#FEF9C3]/75 border border-[#FDE047] p-5 rounded-2xl">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="scale-slider-1" class="text-xs font-extrabold text-slate-800">2a. Pemahaman Menghitung Nilai Variabel</label>
+                <span id="scale-val-1" class="px-2.5 py-0.5 rounded-lg bg-white text-[#CA8A04] text-xs font-extrabold border border-[#FDE047]">4 / 5</span>
+              </div>
+              <input id="scale-slider-1" type="range" min="1" max="5" value="4" oninput="updateScaleSlider(1, this.value)" class="w-full accent-[#8B5CF6] cursor-pointer" />
+              <div class="flex justify-between text-[10px] font-bold text-slate-500">
+                <span>1 (Baru Mengenal)</span><span>3 (Cukup)</span><span>5 (Sangat Paham)</span>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="scale-slider-2" class="text-xs font-extrabold text-slate-800">2b. Pemahaman Masalah Nyata PLSV</label>
+                <span id="scale-val-2" class="px-2.5 py-0.5 rounded-lg bg-white text-[#CA8A04] text-xs font-extrabold border border-[#FDE047]">4 / 5</span>
+              </div>
+              <input id="scale-slider-2" type="range" min="1" max="5" value="4" oninput="updateScaleSlider(2, this.value)" class="w-full accent-[#10B981] cursor-pointer" />
+              <div class="flex justify-between text-[10px] font-bold text-slate-500">
+                <span>1 (Baru Mengenal)</span><span>3 (Cukup)</span><span>5 (Sangat Paham)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 6 Pertanyaan Reflektif & Rencana Tindak Lanjut -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">1. Apa hal baru yang saya pelajari hari ini?</label>
+              <textarea id="ref-1" rows="2" placeholder="Tuliskan hal baru yang kamu temukan..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-xs focus:bg-white focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">2. Konsep apa yang paling mudah saya pahami?</label>
+              <textarea id="ref-2" rows="2" placeholder="Tuliskan konsep yang paling kamu kuasai..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-xs focus:bg-white focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">3. Bagian mana yang masih membingungkan?</label>
+              <textarea id="ref-3" rows="2" placeholder="Tuliskan bagian yang perlu diulang..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-xs focus:bg-white focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">4. Bagaimana cara saya menemukan jawaban dari permasalahan?</label>
+              <textarea id="ref-4" rows="2" placeholder="Ceritakan strategi berpikirmu..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-xs focus:bg-white focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">5. Apakah saya sudah aktif bertanya dan berdiskusi?</label>
+              <textarea id="ref-5" rows="2" placeholder="Evaluasi keaktifanmu bersama teman dan guru..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-xs focus:bg-white focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">6. Bagaimana saya menerapkan PLSV dalam kehidupan sehari-hari?</label>
+              <textarea id="ref-6" rows="2" placeholder="Contoh: menghitung anggaran belanja, kuota..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2 text-xs focus:bg-white focus:outline-none"></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">7. Rencana Perbaikan atau Tindak Lanjut Belajar Saya:</label>
+              <input type="text" id="ref-plan" placeholder="Langkah nyata yang akan saya lakukan setelah pembelajaran ini..." class="w-full rounded-xl bg-[#F8F7FF] border border-[#DDD6FE] px-3.5 py-2.5 text-xs focus:bg-white focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Rangkuman Interaktif & Penutup -->
+        <div class="rounded-3xl bg-gradient-to-br from-[#EDE9FE] via-[#E0F2FE] to-[#DCFCE7] border-2 border-[#DDD6FE] p-6 sm:p-8 shadow-md space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD6FE] pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#7C3AED]">📌 RANGKUMAN &amp; PENUTUP</span>
+              <h3 class="text-2xl font-display font-bold text-slate-900 mt-1">Intisari Persamaan Linear Satu Variabel</h3>
+            </div>
+            <span class="text-3xl animate-float-bot">🤖</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white/95 p-4 border border-[#BAE6FD] space-y-1.5">
+              <h4 class="font-display font-bold text-[#0369A1] text-sm">🔹 Poin Inti Materi</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                PLSV memiliki tanda (=) dan tepat 1 variabel berpangkat 1. Solusinya adalah nilai variabel yang membuat kedua ruas bernilai sama.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/95 p-4 border border-[#86EFAC] space-y-1.5">
+              <h4 class="font-display font-bold text-[#065F46] text-sm">🔹 Prinsip Utama</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Bentuk umum <strong>ax + b = c</strong> (a ≠ 0). Terapkan operasi yang sama pada kedua ruas (+, −, ×, ÷) agar tetap setimbang.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white/95 p-4 border border-[#FDBA74] space-y-1.5">
+              <h4 class="font-display font-bold text-[#9A3412] text-sm">🔹 Hubungan Kehidupan Nyata</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Berguna untuk menghitung harga satuan paket, target tabungan, tarif perjalanan, kuota data, dan ukuran geometri.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/95 border-2 border-[#FBCFE8] p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <span class="text-3xl">💐</span>
+            <div class="space-y-1">
+              <p class="text-xs font-extrabold text-[#DB2777] uppercase">Pesan Motivasi Guru:</p>
+              <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                "Matematika melatih kita menjaga keseimbangan dan berpikir jernih dalam menghadapi masalah nyata. Teruslah bereksplorasi, bertanya kritis, dan yakinlah pada kemampuan hebatmu!"
+              </p>
+              <p class="text-xs font-extrabold text-[#7C3AED] pt-1">— EIN PURYANTI SIAGIAN, S.Pd (SMP Negeri 2 Dusun Selatan)</p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button onclick="navigateTo('kuis')" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white hover:bg-[#EDE9FE] text-slate-700 font-extrabold text-sm border border-[#DDD6FE] transition">
+              ← Kembali ke Kuis Interaktif
+            </button>
+
+            <button onclick="finishLearning()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#8B5CF6] to-[#10B981] hover:from-[#7C3AED] hover:to-[#059669] text-white font-display font-bold text-base shadow-lg transition transform hover:-translate-y-0.5">
+              <span>🎓</span>
+              <span>SELESAI BELAJAR &amp; BUKA SERTIFIKAT</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white/85 border-t border-[#DDD6FE] py-4 mt-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+        <p class="font-extrabold text-[#7C3AED]">🤖 PLSV RoboLab — Matematika Kelas VIII (Fase D)</p>
+        <p class="font-bold">SMP NEGERI 2 DUSUN SELATAN • Guru: EIN PURYANTI SIAGIAN, S.Pd</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL KARTU PRESENTASI KELOMPOK -->
+  <div id="presentation-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-2 border-[#DDD6FE] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#EDE9FE] pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-xl bg-[#EDE9FE] text-[#7C3AED] flex items-center justify-center text-lg">🎤</span>
+          <div>
+            <h3 class="text-lg font-display font-bold text-slate-900">Kartu Presentasi Hasil Diskusi</h3>
+            <p class="text-xs text-slate-500">Siap dipresentasikan di depan kelas!</p>
+          </div>
+        </div>
+        <button onclick="closeModal('presentation-modal')" class="w-9 h-9 rounded-xl bg-[#FCE7F3] text-[#DB2777] font-extrabold">✕</button>
+      </div>
+      <div id="presentation-modal-body" class="space-y-3 text-sm text-slate-700"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeModal('presentation-modal')" class="px-5 py-2.5 rounded-xl bg-[#8B5CF6] text-white font-extrabold text-sm">Tutup Kartu Presentasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SERTIFIKAT PENCAPAIAN BELAJAR -->
+  <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-gradient-to-br from-white via-[#F8F7FF] to-[#E0F2FE] rounded-3xl max-w-3xl w-full p-6 sm:p-10 shadow-2xl border-4 border-[#DDD6FE] relative overflow-hidden space-y-6 max-h-[92vh] overflow-y-auto">
+      <div class="text-center space-y-2 border-b border-[#DDD6FE] pb-5">
+        <span class="inline-block px-4 py-1 rounded-full bg-[#FEF9C3] border border-[#FDE047] text-[#CA8A04] text-xs font-extrabold tracking-widest uppercase">
+          🏅 SERTIFIKAT CAPAIAN BELAJAR
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900">SMP NEGERI 2 DUSUN SELATAN</h2>
+        <p class="text-xs text-slate-500 font-bold">Diberikan dengan bangga kepada peserta didik:</p>
+
+        <div class="pt-2">
+          <input
+            type="text"
+            id="cert-student-name"
+            placeholder="Ketik Nama Lengkapmu di Sini"
+            oninput="syncStudentName(this.value)"
+            class="text-center text-xl sm:text-2xl font-display font-bold text-[#7C3AED] border-b-2 border-dashed border-[#A78BFA] focus:border-[#7C3AED] focus:outline-none px-4 py-1 bg-[#EDE9FE]/50 rounded-t-xl w-full max-w-md"
+          />
+        </div>
+      </div>
+
+      <div class="text-center space-y-2 text-xs sm:text-sm text-slate-700">
+        <p>Telah menyelesaikan rangkaian pembelajaran interaktif <strong>Memahami, Mengaplikasi, dan Merefleksi</strong> bersama <strong>Robo-Math</strong> pada mata pelajaran <strong>Matematika Kelas VIII (Fase D)</strong> topik:</p>
+        <p class="text-base sm:text-lg font-display font-bold text-[#059669]">Persamaan Linear Satu Variabel (PLSV)</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="rounded-2xl bg-[#EDE9FE] p-3 border border-[#DDD6FE]">
+          <p class="text-[10px] font-extrabold text-[#7C3AED] uppercase">Energi Belajar</p>
+          <p id="cert-progress" class="text-lg font-display font-bold text-slate-900">100%</p>
+        </div>
+        <div class="rounded-2xl bg-[#DCFCE7] p-3 border border-[#86EFAC]">
+          <p class="text-[10px] font-extrabold text-[#059669] uppercase">Skor Kuis PLSV</p>
+          <p id="cert-quiz-score" class="text-lg font-display font-bold text-slate-900">-</p>
+        </div>
+        <div class="rounded-2xl bg-[#FFEDD5] p-3 border border-[#FDBA74]">
+          <p class="text-[10px] font-extrabold text-[#EA580C] uppercase">Langkah Lab</p>
+          <p id="cert-lab-count" class="text-lg font-display font-bold text-slate-900">0 Langkah</p>
+        </div>
+        <div class="rounded-2xl bg-[#FCE7F3] p-3 border border-[#F9A8D4]">
+          <p class="text-[10px] font-extrabold text-[#DB2777] uppercase">Perasaan</p>
+          <p id="cert-mood" class="text-xs font-extrabold text-slate-900 mt-1">Semangat! 🤖</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-[#DDD6FE] text-xs text-slate-600">
+        <div>
+          <p>Guru Mata Pelajaran Matematika,</p>
+          <p class="font-extrabold text-slate-900 text-sm mt-2">EIN PURYANTI SIAGIAN, S.Pd</p>
+        </div>
+
+        <div class="flex gap-2 no-print">
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white font-extrabold text-xs shadow-xs transition">
+            🖨️ Cetak / Simpan PDF
+          </button>
+          <button onclick="closeModal('certificate-modal')" class="px-4 py-2.5 rounded-xl bg-[#EDE9FE] hover:bg-[#DDD6FE] text-[#6D28D9] font-extrabold text-xs transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT UTAMA                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE GLOBAL APLIKASI
+    // =========================================================================
+    const appState = {
+      currentSection: 'beranda',
+      studentName: '',
+      soundEnabled: true,
+      visitedSections: new Set(['beranda']),
+      milestones: new Set(['visit_beranda']),
+      totalMilestones: 16,
+      heroSpeechIdx: 0,
+      heroChestEqIdx: 0,
+      classifierSolved: {},
+      quickCheckSolved: {},
+      labState: {
+        presetName: 'Level 1',
+        initLx: 1, initL1: 4, initRx: 0, initR1: 9,
+        lx: 1, l1: 4, rx: 0, r1: 9,
+        trueX: 5,
+        steps: 0,
+        history: [],
+        solvedCurrent: false,
+        stepLogs: []
+      },
+      selectedCase: 1,
+      quizCurrentIdx: 0,
+      quizAnswers: {},      // { qIdx: { chosen: number, isCorrect: boolean } }
+      quizShowingResult: false,
+      reflection: { mood: '', scale1: 4, scale2: 4 }
+    };
+
+    // =========================================================================
+    // 2. INTERAKSI ROBOT UTAMA DI BERANDA (KLIK & LAYAR DADA BERGANTI)
+    // =========================================================================
+    const heroRobotSpeeches = [
+      '"Halo, Sahabat Matematika! Siap berpetualang menaklukkan PLSV hari ini? 🚀"',
+      '"Ingat rahasia Robo-Math: apa pun yang dilakukan di ruas kiri, lakukan juga di ruas kanan! ⚖️"',
+      '"Jangan takut salah! Setiap percobaan membawamu makin dekat ke jawaban yang tepat! 💡"',
+      '"Ayo coba Laboratorium Maya Robo-Balance dan lihat timbanganku bergerak secara langsung! 🤖✨"',
+      '"Kamu pasti bisa! Mari belajar dengan berkesadaran, bermakna, dan menggembirakan! 🎉"'
+    ];
+
+    const heroChestEquations = ['x + 3 = 7', '2x = 10', '3x − 2 = 13', 'x = 5'];
+
+    function interactHeroRobot() {
+      playTone('robotGreet');
+      appState.heroSpeechIdx = (appState.heroSpeechIdx + 1) % heroRobotSpeeches.length;
+      const bubble = document.getElementById('hero-robot-speech');
+      const namePrefix = appState.studentName ? `Hai ${appState.studentName}! ` : '';
+      bubble.textContent = namePrefix ? `"${namePrefix}${heroRobotSpeeches[appState.heroSpeechIdx].slice(1)}` : heroRobotSpeeches[appState.heroSpeechIdx];
+
+      const box = document.getElementById('hero-robot-bubble');
+      box.classList.add('scale-105', 'border-[#8B5CF6]');
+      setTimeout(() => box.classList.remove('scale-105', 'border-[#8B5CF6]'), 280);
+    }
+
+    function startRobotChestAnimation() {
+      setInterval(() => {
+        const eqEl = document.getElementById('robot-chest-eq');
+        if (!eqEl) return;
+        appState.heroChestEqIdx = (appState.heroChestEqIdx + 1) % heroChestEquations.length;
+        eqEl.textContent = heroChestEquations[appState.heroChestEqIdx];
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. DRAWER MOBILE, AUDIO SINTETIS WEB AUDIO API & TOAST
+    // =========================================================================
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('left-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (sidebar.classList.contains('-translate-x-full')) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        closeMobileSidebar();
+      }
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('left-sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(560, now);
+          osc.frequency.exponentialRampToValueAtTime(840, now + 0.07);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'robotGreet') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(660, now + 0.07);
+          osc.frequency.setValueAtTime(880, now + 0.14);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.5, now + 0.24);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'hint') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.linearRampToValueAtTime(280, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      document.getElementById('sound-icon').textContent = appState.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = appState.soundEnabled ? 'Suara On' : 'Suara Off';
+      showToast(appState.soundEnabled ? 'Efek suara robot diaktifkan' : 'Efek suara robot dimatikan', 'info');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-[#DCFCE7] text-[#065F46] border-[#86EFAC]',
+        info: 'bg-[#EDE9FE] text-[#5B21B6] border-[#C4B5FD]',
+        warning: 'bg-[#FFEDD5] text-[#9A3412] border-[#FDBA74]'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border-2 text-xs font-extrabold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${type === 'success' ? '🤖✅' : type === 'warning' ? '🤖⚠️' : '🤖💡'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3100);
+    }
+
+    function syncStudentName(val) {
+      appState.studentName = val.trim();
+      const sInput = document.getElementById('sidebar-student-name');
+      const cInput = document.getElementById('cert-student-name');
+      if (sInput && sInput.value !== val) sInput.value = val;
+      if (cInput && cInput.value !== val) cInput.value = val;
+
+      const heroGreeting = document.getElementById('hero-personal-greeting');
+      if (heroGreeting) {
+        if (appState.studentName) {
+          heroGreeting.innerHTML = `Halo <strong>${appState.studentName}</strong>! Yuk belajar menjaga keseimbangan aljabar bersama <strong>Robo-Math</strong> melalui eksperimen timbangan maya, permainan detektif, dan tantangan seru sehari-hari.`;
+        } else {
+          heroGreeting.innerHTML = `Yuk belajar menjaga keseimbangan aljabar bersama <strong>Robo-Math</strong>! Temukan nilai variabel <em>x</em> melalui eksperimen timbangan maya, permainan detektif, dan tantangan seru sehari-hari.`;
+        }
+      }
+    }
+
+    function addMilestone(key) {
+      if (!appState.milestones.has(key)) {
+        appState.milestones.add(key);
+        updateProgressUI();
+      }
+    }
+
+    function updateProgressUI() {
+      const pct = Math.min(100, Math.round((appState.milestones.size / appState.totalMilestones) * 100));
+      document.getElementById('progress-percent-text').textContent = `${pct}%`;
+      document.getElementById('progress-bar-fill').style.width = `${Math.max(6, pct)}%`;
+      const mBadge = document.getElementById('mobile-progress-badge');
+      if (mBadge) mBadge.textContent = `${pct}%`;
+    }
+
+    function navigateTo(sectionId) {
+      playTone('pop');
+      appState.currentSection = sectionId;
+      appState.visitedSections.add(sectionId);
+      addMilestone(`visit_${sectionId}`);
+
+      document.querySelectorAll('.section-view').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`sec-${sectionId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const navKey = btn.dataset.nav;
+        const checkBadge = document.getElementById(`nav-check-${navKey}`);
+        if (navKey === sectionId) {
+          btn.classList.add('bg-white', 'border-[#8B5CF6]', 'text-[#5B21B6]', 'shadow-sm');
+          btn.classList.remove('bg-white/55', 'border-transparent', 'text-slate-700', 'hover:bg-white/85');
+        } else {
+          btn.classList.remove('bg-white', 'border-[#8B5CF6]', 'text-[#5B21B6]', 'shadow-sm');
+          btn.classList.add('bg-white/55', 'border-transparent', 'text-slate-700', 'hover:bg-white/85');
+        }
+
+        if (checkBadge && appState.visitedSections.has(navKey)) {
+          checkBadge.textContent = '✓';
+          checkBadge.className = 'w-5 h-5 rounded-full bg-[#DCFCE7] text-[#10B981] text-[11px] font-extrabold flex items-center justify-center shrink-0';
+        }
+      });
+
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. APERSEPSI
+    // =========================================================================
+    function saveApperception() {
+      const model = document.getElementById('apersepsi-model').value.trim();
+      const reason = document.getElementById('apersepsi-reason').value.trim();
+      const pair = document.getElementById('apersepsi-pair-note').value.trim();
+      if (!model && !reason && !pair) {
+        showToast('Tuliskan dugaan atau catatan diskusimu dulu ya!', 'warning');
+        return;
+      }
+      playTone('success');
+      addMilestone('apersepsi_saved');
+      document.getElementById('apersepsi-feedback').classList.remove('hidden');
+      showToast('Dugaan awal & catatan diskusi tersimpan!', 'success');
+    }
+
+    // =========================================================================
+    // 5. MATERI INTERAKTIF (5 TAB + CEK PEMAHAMAN)
+    // =========================================================================
+    function switchMateriTab(tabNum) {
+      playTone('pop');
+      document.querySelectorAll('.mtab-btn').forEach(btn => {
+        if (Number(btn.dataset.mtab) === tabNum) {
+          btn.classList.add('bg-[#8B5CF6]', 'text-white', 'border-[#8B5CF6]', 'shadow-xs');
+          btn.classList.remove('bg-[#F8F7FF]', 'text-slate-700', 'border-[#DDD6FE]', 'hover:bg-[#EDE9FE]');
+        } else {
+          btn.classList.remove('bg-[#8B5CF6]', 'text-white', 'border-[#8B5CF6]', 'shadow-xs');
+          btn.classList.add('bg-[#F8F7FF]', 'text-slate-700', 'border-[#DDD6FE]', 'hover:bg-[#EDE9FE]');
+        }
+      });
+
+      document.querySelectorAll('.mtab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`mtab-content-${tabNum}`).classList.remove('hidden');
+    }
+
+    const classifierItems = [
+      { id: 1, expr: '2x + 5 = 11', isPLSV: true, reason: 'Tepat! Ada tanda (=), 1 variabel (x), dan berpangkat 1.' },
+      { id: 2, expr: 'x² − 4 = 0', isPLSV: false, reason: 'Bukan PLSV karena variabel x berpangkat 2.' },
+      { id: 3, expr: '3p − 7 = 2p + 1', isPLSV: true, reason: 'Tepat! Variabelnya hanya 1 jenis (p) dan berpangkat 1.' },
+      { id: 4, expr: 'x + y = 10', isPLSV: false, reason: 'Bukan PLSV karena memuat 2 variabel berbeda (x dan y).' },
+      { id: 5, expr: '4m > 12', isPLSV: false, reason: 'Bukan PLSV karena memakai tanda (>), bukan tanda (=).' },
+      { id: 6, expr: '15 − 2k = 9', isPLSV: true, reason: 'Tepat! Ada tanda (=), 1 variabel (k), dan berpangkat 1.' }
+    ];
+
+    function renderClassifierGame() {
+      const grid = document.getElementById('classifier-grid');
+      grid.innerHTML = classifierItems.map(item => `
+        <div class="bg-white rounded-2xl p-4 border border-[#BAE6FD] shadow-xs flex flex-col justify-between space-y-3">
+          <div class="text-center py-2.5 bg-[#F8F7FF] rounded-xl font-display font-bold text-lg text-slate-900 border border-[#DDD6FE]">
+            ${item.expr}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="answerClassifier(${item.id}, true)" class="py-2 px-2 rounded-xl bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#065F46] font-extrabold text-xs border border-[#86EFAC] transition">✅ PLSV</button>
+            <button onclick="answerClassifier(${item.id}, false)" class="py-2 px-2 rounded-xl bg-[#FCE7F3] hover:bg-[#FBCFE8] text-[#9D174D] font-extrabold text-xs border border-[#F9A8D4] transition">❌ Bukan</button>
+          </div>
+          <div id="clf-fb-${item.id}" class="hidden text-xs p-2.5 rounded-xl leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function answerClassifier(id, userGuess) {
+      const item = classifierItems.find(i => i.id === id);
+      const isCorrect = item.isPLSV === userGuess;
+      appState.classifierSolved[id] = true;
+
+      const fb = document.getElementById(`clf-fb-${id}`);
+      fb.className = isCorrect
+        ? 'text-xs p-2.5 rounded-xl leading-relaxed bg-[#DCFCE7] text-[#065F46] border border-[#86EFAC]'
+        : 'text-xs p-2.5 rounded-xl leading-relaxed bg-[#FFEDD5] text-[#9A3412] border border-[#FDBA74]';
+      fb.innerHTML = isCorrect ? `🤖 <strong>Benar!</strong> ${item.reason}` : `🤖 <strong>Cek lagi:</strong> ${item.reason}`;
+      playTone(isCorrect ? 'success' : 'hint');
+
+      const solvedCount = Object.keys(appState.classifierSolved).length;
+      document.getElementById('classifier-score-badge').textContent = `Terjawab: ${solvedCount} / 6`;
+      if (solvedCount >= 4) addMilestone('classifier_done');
+    }
+
+    const anatomyEquations = [
+      {
+        tokens: [
+          { text: '3', roles: ['koefisien', 'ruaskiri'] },
+          { text: 'x', roles: ['variabel', 'ruaskiri'] },
+          { text: '+', roles: ['ruaskiri'] },
+          { text: '5', roles: ['konstanta', 'ruaskiri'] },
+          { text: '=', roles: ['tanda'] },
+          { text: '17', roles: ['konstanta', 'ruaskanan'] }
+        ],
+        desc: {
+          koefisien: '🔢 <strong>Koefisien (3):</strong> Bilangan pengali di depan variabel x.',
+          variabel: '🔤 <strong>Variabel (x):</strong> Huruf pengganti bilangan yang belum diketahui nilainya.',
+          konstanta: '📌 <strong>Konstanta (5 dan 17):</strong> Bilangan tetap tanpa variabel.',
+          ruaskiri: '⬅️ <strong>Ruas Kiri (3x + 5):</strong> Seluruh suku di sebelah kiri tanda (=).',
+          ruaskanan: '➡️ <strong>Ruas Kanan (17):</strong> Bilangan di sebelah kanan tanda (=).'
+        }
+      },
+      {
+        tokens: [
+          { text: '4', roles: ['koefisien', 'ruaskiri'] },
+          { text: 'y', roles: ['variabel', 'ruaskiri'] },
+          { text: '−', roles: ['ruaskiri'] },
+          { text: '6', roles: ['konstanta', 'ruaskiri'] },
+          { text: '=', roles: ['tanda'] },
+          { text: '10', roles: ['konstanta', 'ruaskanan'] }
+        ],
+        desc: {
+          koefisien: '🔢 <strong>Koefisien (4):</strong> Bilangan pengali di depan variabel y.',
+          variabel: '🔤 <strong>Variabel (y):</strong> Huruf yang dicari nilainya.',
+          konstanta: '📌 <strong>Konstanta (−6 dan 10):</strong> Bilangan tetap tanpa variabel.',
+          ruaskiri: '⬅️ <strong>Ruas Kiri (4y − 6):</strong> Ekspresi aljabar di kiri tanda (=).',
+          ruaskanan: '➡️ <strong>Ruas Kanan (10):</strong> Bilangan di kanan tanda (=).'
+        }
+      }
+    ];
+    let currentAnatomyIdx = 0;
+
+    function setAnatomyEq(idx) {
+      currentAnatomyIdx = idx;
+      document.getElementById('ana-eq-0').className = idx === 0 ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#8B5CF6] text-white' : 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#EDE9FE] text-[#5B21B6]';
+      document.getElementById('ana-eq-1').className = idx === 1 ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#8B5CF6] text-white' : 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#EDE9FE] text-[#5B21B6]';
+      highlightAnatomy(null);
+    }
+
+    function highlightAnatomy(role) {
+      if (role) playTone('pop');
+      const eq = anatomyEquations[currentAnatomyIdx];
+      const roleStyles = {
+        koefisien: 'bg-[#DCFCE7] text-[#065F46] border-[#10B981] scale-110 shadow-md',
+        variabel: 'bg-[#E0F2FE] text-[#0369A1] border-[#0EA5E9] scale-110 shadow-md',
+        konstanta: 'bg-[#FFEDD5] text-[#9A3412] border-[#F97316] scale-110 shadow-md',
+        ruaskiri: 'bg-[#EDE9FE] text-[#5B21B6] border-[#8B5CF6] scale-105',
+        ruaskanan: 'bg-[#FCE7F3] text-[#9D174D] border-[#EC4899] scale-105'
+      };
+
+      document.getElementById('anatomy-display').innerHTML = eq.tokens.map(tok => {
+        const cls = role && tok.roles.includes(role) ? roleStyles[role] : 'bg-white text-slate-800 border-[#DDD6FE]';
+        return `<span class="px-3.5 py-2 rounded-2xl border-2 transition-all duration-300 ${cls}">${tok.text}</span>`;
+      }).join('');
+
+      document.getElementById('anatomy-explanation').innerHTML = role ? eq.desc[role] : 'Klik salah satu tombol unsur di atas untuk melihat bagian persamaan yang disorot!';
+    }
+
+    const demoSteps = [
+      { eq: '2x + 3 = 11', note: 'Persamaan awal: kita ingin menyisakan x sendirian di ruas kiri.' },
+      { eq: '2x + 3 − 3 = 11 − 3', note: 'Langkah 1: Kurangi kedua ruas dengan 3 untuk menghilangkan +3.' },
+      { eq: '2x = 8', note: 'Hasil penyederhanaan setelah kedua ruas dikurangi 3.' },
+      { eq: '2x ÷ 2 = 8 ÷ 2', note: 'Langkah 2: Bagi kedua ruas dengan 2 agar koefisien x menjadi 1.' },
+      { eq: 'x = 4', note: 'Selesai! Nilai variabel x = 4 (Cek: 2(4) + 3 = 11, Benar!).' }
+    ];
+    let currentDemoStep = 1;
+
+    function renderStepDemo() {
+      document.getElementById('step-demo-list').innerHTML = demoSteps.slice(0, currentDemoStep).map((s, idx) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3.5 rounded-xl border-2 ${idx === currentDemoStep - 1 ? 'border-[#8B5CF6]' : 'border-[#EDE9FE]'}">
+          <span class="font-mono font-extrabold text-sm text-[#7C3AED]">${s.eq}</span>
+          <span class="text-xs text-slate-700">${s.note}</span>
+        </div>
+      `).join('');
+
+      const btn = document.getElementById('step-demo-btn');
+      btn.disabled = currentDemoStep >= demoSteps.length;
+      btn.classList.toggle('opacity-50', btn.disabled);
+      btn.textContent = btn.disabled ? '✅ Semua Langkah Selesai' : '▶️ Langkah Berikutnya';
+    }
+
+    function nextStepDemo() { if (currentDemoStep < demoSteps.length) { playTone('pop'); currentDemoStep++; renderStepDemo(); } }
+    function resetStepDemo() { playTone('pop'); currentDemoStep = 1; renderStepDemo(); }
+
+    const workedExamples = [
+      {
+        title: '1. Belanja Koperasi Rina', icon: '📓',
+        problem: '3 buku tulis (harga sama) + 1 pulpen Rp4.000 = Rp19.000. Berapa harga 1 buku tulis?',
+        steps: [
+          'Misalkan harga 1 buku tulis = x.',
+          'Model PLSV: 3x + 4.000 = 19.000',
+          'Kurangi 4.000 kedua ruas: 3x = 15.000',
+          'Bagi 3 kedua ruas: x = 5.000. Harga 1 buku Rp5.000!'
+        ], shown: 1
+      },
+      {
+        title: '2. Umur Kakak & Adik', icon: '🎂',
+        problem: 'Umur Kakak 4 tahun lebih tua dari Adik. Jika jumlah umur mereka 26 tahun, berapa umur Adik?',
+        steps: [
+          'Misal umur Adik = x, maka umur Kakak = x + 4.',
+          'Model PLSV: x + (x + 4) = 26  →  2x + 4 = 26',
+          'Kurangi 4 kedua ruas: 2x = 22',
+          'Bagi 2 kedua ruas: x = 11. Umur Adik 11 tahun!'
+        ], shown: 1
+      },
+      {
+        title: '3. Keliling Papan Mading', icon: '📐',
+        problem: 'Papan mading panjangnya (2x + 1) dm dan lebarnya x dm. Jika kelilingnya 32 dm, tentukan x!',
+        steps: [
+          'Keliling: 2(p + l) = 32  →  p + l = 16',
+          'Model PLSV: (2x + 1) + x = 16  →  3x + 1 = 16',
+          'Kurangi 1 kedua ruas: 3x = 15',
+          'Bagi 3 kedua ruas: x = 5 dm!'
+        ], shown: 1
+      }
+    ];
+
+    function renderWorkedExamples() {
+      document.getElementById('worked-examples-grid').innerHTML = workedExamples.map((ex, idx) => `
+        <div class="rounded-2xl bg-[#F8F7FF] border-2 border-[#DDD6FE] p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2"><span class="text-xl">${ex.icon}</span><h4 class="font-display font-bold text-slate-900 text-sm">${ex.title}</h4></div>
+            <p class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-[#DDD6FE] leading-relaxed">${ex.problem}</p>
+            <div class="space-y-1.5">
+              ${ex.steps.slice(0, ex.shown).map((st, sIdx) => `
+                <div class="text-xs p-2.5 rounded-xl ${sIdx === ex.steps.length - 1 ? 'bg-[#DCFCE7] text-[#065F46] border border-[#86EFAC] font-extrabold' : 'bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD]'}">
+                  <span class="font-extrabold">Langkah ${sIdx + 1}:</span> ${st}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <button onclick="revealExampleStep(${idx})" ${ex.shown >= ex.steps.length ? 'disabled' : ''} class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold transition ${ex.shown >= ex.steps.length ? 'bg-[#DCFCE7] text-[#065F46]' : 'bg-[#8B5CF6] hover:bg-[#7C3AED] text-white'}">
+            ${ex.shown >= ex.steps.length ? '✅ Pembahasan Lengkap' : '👇 Tampilkan Langkah Berikutnya'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function revealExampleStep(idx) {
+      if (workedExamples[idx].shown < workedExamples[idx].steps.length) {
+        playTone('pop'); workedExamples[idx].shown++; renderWorkedExamples();
+      }
+    }
+
+    const quickChecks = [
+      { id: 'qc1', q: 'Manakah yang merupakan PLSV?', options: ['2x + 3y = 7', '4x − 5 = 11', 'x² + 2 = 6'], correct: 1, fb: '4x − 5 = 11 memiliki 1 variabel (x) berpangkat 1 dan tanda (=).' },
+      { id: 'qc2', q: 'Jika x − 6 = 10, nilai x adalah...', options: ['x = 4', 'x = 16', 'x = 60'], correct: 1, fb: 'Tambahkan kedua ruas dengan 6: x = 10 + 6 = 16.' },
+      { id: 'qc3', q: '"Tiga kali suatu bilangan ditambah 2 sama dengan 14" ditulis...', options: ['3x + 2 = 14', '2x + 3 = 14', '3(x + 2) = 14'], correct: 0, fb: 'Tiga kali bilangan = 3x, ditambah 2 = 14 → 3x + 2 = 14.' }
+    ];
+
+    function renderQuickChecks() {
+      document.getElementById('quick-check-container').innerHTML = quickChecks.map((qc, qIdx) => `
+        <div class="rounded-2xl bg-[#F8F7FF] border border-[#DDD6FE] p-4 flex flex-col justify-between space-y-3">
+          <p class="text-xs sm:text-sm font-extrabold text-slate-900">${qIdx + 1}. ${qc.q}</p>
+          <div class="space-y-1.5">
+            ${qc.options.map((opt, oIdx) => `
+              <button onclick="answerQuickCheck('${qc.id}', ${oIdx})" id="qc-btn-${qc.id}-${oIdx}" class="w-full text-left px-3 py-2 rounded-xl bg-white hover:bg-[#EDE9FE] border border-[#DDD6FE] text-xs font-bold text-slate-700 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <div id="qc-fb-${qc.id}" class="hidden text-xs p-2.5 rounded-xl"></div>
+        </div>
+      `).join('');
+    }
+
+    function answerQuickCheck(qcId, chosenIdx) {
+      const qc = quickChecks.find(i => i.id === qcId);
+      const isRight = chosenIdx === qc.correct;
+      appState.quickCheckSolved[qcId] = true;
+
+      qc.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qc-btn-${qcId}-${idx}`);
+        btn.className = 'w-full text-left px-3 py-2 rounded-xl bg-white border border-[#DDD6FE] text-xs font-bold text-slate-700 transition';
+        if (idx === chosenIdx) {
+          btn.className = isRight
+            ? 'w-full text-left px-3 py-2 rounded-xl bg-[#DCFCE7] border-2 border-[#10B981] text-xs font-extrabold text-[#065F46]'
+            : 'w-full text-left px-3 py-2 rounded-xl bg-[#FCE7F3] border-2 border-[#EC4899] text-xs font-extrabold text-[#9D174D]';
+        }
+      });
+
+      const fb = document.getElementById(`qc-fb-${qcId}`);
+      fb.className = isRight
+        ? 'text-xs p-2.5 rounded-xl bg-[#DCFCE7] text-[#065F46] border border-[#86EFAC]'
+        : 'text-xs p-2.5 rounded-xl bg-[#FFEDD5] text-[#9A3412] border border-[#FDBA74]';
+      fb.innerHTML = isRight ? `🤖 <strong>Benar!</strong> ${qc.fb}` : `🤖 <strong>Petunjuk:</strong> ${qc.fb}`;
+      playTone(isRight ? 'success' : 'hint');
+      if (Object.keys(appState.quickCheckSolved).length === 3) addMilestone('quickcheck_done');
+    }
+
+    // =========================================================================
+    // 6. LABORATORIUM MAYA ROBO-BALANCE
+    // =========================================================================
+    function toggleLabGuide() { document.getElementById('lab-guide-box').classList.toggle('hidden'); }
+    function toggleCustomLab() { document.getElementById('lab-custom-panel').classList.toggle('hidden'); }
+
+    function formatExpr(xCount, oneCount) {
+      const parts = [];
+      if (xCount > 0) parts.push(xCount === 1 ? 'x' : `${xCount}x`);
+      if (oneCount > 0) parts.push(`${oneCount}`);
+      return parts.length > 0 ? parts.join(' + ') : '0';
+    }
+
+    function loadLabPreset(lx, l1, rx, r1, name) {
+      playTone('pop');
+      const diffX = lx - rx;
+      const diff1 = r1 - l1;
+      const trueX = diffX !== 0 ? diff1 / diffX : 1;
+
+      appState.labState = {
+        ...appState.labState,
+        presetName: name,
+        initLx: lx, initL1: l1, initRx: rx, initR1: r1,
+        lx, l1, rx, r1,
+        trueX,
+        steps: 0,
+        history: [],
+        solvedCurrent: false,
+        stepLogs: [{ step: 0, opLabel: `Mulai ${name}`, eqStr: `${formatExpr(lx, l1)} = ${formatExpr(rx, r1)}`, balanced: true }]
+      };
+
+      document.querySelectorAll('.lab-preset-btn').forEach(btn => {
+        if (btn.textContent.includes(name)) {
+          btn.classList.add('bg-[#8B5CF6]', 'text-white', 'shadow-xs');
+          btn.classList.remove('bg-[#F8F7FF]', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-[#8B5CF6]', 'text-white', 'shadow-xs');
+          btn.classList.add('bg-[#F8F7FF]', 'text-slate-700');
+        }
+      });
+
+      renderVirtualScale();
+      renderLabObservationTable();
+    }
+
+    function applyCustomLab() {
+      const lx = Math.max(0, Math.min(5, parseInt(document.getElementById('cust-lx').value) || 0));
+      const l1 = Math.max(0, Math.min(15, parseInt(document.getElementById('cust-l1').value) || 0));
+      const rx = Math.max(0, Math.min(5, parseInt(document.getElementById('cust-rx').value) || 0));
+      const r1 = Math.max(0, Math.min(20, parseInt(document.getElementById('cust-r1').value) || 0));
+
+      const diffX = lx - rx;
+      const diff1 = r1 - l1;
+      if (diffX === 0 || diff1 % diffX !== 0 || (diff1 / diffX) <= 0) {
+        showToast('Atur agar solusi x bilangan bulat positif (misal: 2x + 2 = 8)!', 'warning');
+        return;
+      }
+
+      loadLabPreset(lx, l1, rx, r1, 'Kustom');
+      document.getElementById('lab-custom-panel').classList.add('hidden');
+      showToast(`Persamaan kustom ${formatExpr(lx, l1)} = ${formatExpr(rx, r1)} dimuat!`, 'success');
+    }
+
+    function applyLabOp(op) {
+      const st = appState.labState;
+      st.history.push({ lx: st.lx, l1: st.l1, rx: st.rx, r1: st.r1, steps: st.steps });
+
+      let opLabel = '';
+      if (op === 'add1') { st.l1 += 1; st.r1 += 1; st.steps++; opLabel = 'Kedua ruas +1'; playTone('pop'); }
+      else if (op === 'sub1') {
+        if (st.l1 < 1 || st.r1 < 1) { st.history.pop(); showToast('Salah satu piringan tidak memiliki koin satuan (1)!', 'warning'); return; }
+        st.l1 -= 1; st.r1 -= 1; st.steps++; opLabel = 'Kedua ruas −1'; playTone('pop');
+      } else if (op === 'addX') { st.lx += 1; st.rx += 1; st.steps++; opLabel = 'Kedua ruas +x'; playTone('pop'); }
+      else if (op === 'subX') {
+        if (st.lx < 1 || st.rx < 1) { st.history.pop(); showToast('Salah satu piringan tidak memiliki kotak x!', 'warning'); return; }
+        st.lx -= 1; st.rx -= 1; st.steps++; opLabel = 'Kedua ruas −x'; playTone('pop');
+      } else if (op === 'div2' || op === 'div3') {
+        const div = op === 'div2' ? 2 : 3;
+        if (st.lx % div !== 0 || st.l1 % div !== 0 || st.rx % div !== 0 || st.r1 % div !== 0) {
+          st.history.pop(); showToast(`Tidak semua beban habis dibagi ${div}! Kurangi konstanta dulu.`, 'warning'); return;
+        }
+        st.lx /= div; st.l1 /= div; st.rx /= div; st.r1 /= div; st.steps++; opLabel = `Kedua ruas ÷ ${div}`; playTone('pop');
+      } else if (op === 'unfairLeft1') {
+        st.l1 += 1; st.steps++; opLabel = 'Uji Tidak Adil: Ruas kiri +1 saja'; playTone('hint');
+        showToast('Perhatikan! Timbangan miring karena hanya ruas kiri yang ditambah +1!', 'warning');
+      }
+
+      const balanced = Math.abs((st.lx * st.trueX + st.l1) - (st.rx * st.trueX + st.r1)) < 0.001;
+      st.stepLogs.push({ step: st.steps, opLabel, eqStr: `${formatExpr(st.lx, st.l1)} = ${formatExpr(st.rx, st.r1)}`, balanced });
+      renderVirtualScale();
+      renderLabObservationTable();
+    }
+
+    function undoLabOp() {
+      const st = appState.labState;
+      if (st.history.length === 0) { showToast('Tidak ada langkah sebelumnya.', 'info'); return; }
+      playTone('pop');
+      const prev = st.history.pop();
+      st.lx = prev.lx; st.l1 = prev.l1; st.rx = prev.rx; st.r1 = prev.r1; st.steps = prev.steps;
+      if (st.stepLogs.length > 1) st.stepLogs.pop();
+      renderVirtualScale();
+      renderLabObservationTable();
+    }
+
+    function resetLab() {
+      const st = appState.labState;
+      loadLabPreset(st.initLx, st.initL1, st.initRx, st.initR1, st.presetName);
+      showToast('Percobaan diulang ke kondisi awal.', 'info');
+    }
+
+    function renderPanItemsSVG(xCount, oneCount, centerX) {
+      let svgMarkup = '';
+      const xBoxWidth = 28;
+      const xGap = 4;
+      const totalXWidth = xCount * xBoxWidth + Math.max(0, xCount - 1) * xGap;
+      let startX = centerX - totalXWidth / 2;
+
+      for (let i = 0; i < xCount; i++) {
+        const bx = startX + i * (xBoxWidth + xGap);
+        svgMarkup += `
+          <rect x="${bx}" y="161" width="${xBoxWidth}" height="30" rx="7" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2" />
+          <text x="${bx + xBoxWidth / 2}" y="181" text-anchor="middle" fill="#5B21B6" font-weight="800" font-size="14">x</text>
+        `;
+      }
+
+      const maxCols = 5, r = 9, d = 20;
+      const baseY = xCount > 0 ? 148 : 182;
+      for (let j = 0; j < oneCount; j++) {
+        const row = Math.floor(j / maxCols);
+        const col = j % maxCols;
+        const itemsInRow = Math.min(maxCols, oneCount - row * maxCols);
+        const cx = (centerX - (itemsInRow * d) / 2) + col * d + d / 2;
+        const cy = baseY - row * d;
+        svgMarkup += `
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.8" />
+          <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="#854D0E" font-weight="800" font-size="10">1</text>
+        `;
+      }
+      return svgMarkup;
+    }
+
+    function renderVirtualScale() {
+      const st = appState.labState;
+      document.getElementById('lab-current-eq-text').textContent = `${formatExpr(st.lx, st.l1)} = ${formatExpr(st.rx, st.r1)}`;
+      document.getElementById('lab-step-count').textContent = st.steps;
+      document.getElementById('lab-left-items').innerHTML = renderPanItemsSVG(st.lx, st.l1, 140);
+      document.getElementById('lab-right-items').innerHTML = renderPanItemsSVG(st.rx, st.r1, 460);
+
+      const leftW = st.lx * st.trueX + st.l1;
+      const rightW = st.rx * st.trueX + st.r1;
+      const beam = document.getElementById('scale-beam-group');
+      const leftPan = document.getElementById('scale-left-pan-group');
+      const rightPan = document.getElementById('scale-right-pan-group');
+      const badge = document.getElementById('lab-balance-badge');
+      const msg = document.getElementById('lab-status-message');
+
+      let angle = 0;
+      if (Math.abs(leftW - rightW) < 0.001) {
+        angle = 0;
+        badge.className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#DCFCE7] text-[#059669] border border-[#86EFAC]';
+        badge.textContent = '⚖️ SETIMBANG';
+      } else if (leftW > rightW) {
+        angle = -11;
+        badge.className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#FCE7F3] text-[#DB2777] border border-[#F9A8D4]';
+        badge.textContent = '⚠️ BERAT KIRI (MIRING)';
+      } else {
+        angle = 11;
+        badge.className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#FCE7F3] text-[#DB2777] border border-[#F9A8D4]';
+        badge.textContent = '⚠️ BERAT KANAN (MIRING)';
+      }
+
+      beam.style.transform = `rotate(${angle}deg)`;
+      leftPan.style.transform = `rotate(${-angle}deg)`;
+      leftPan.style.transformOrigin = '140px 115px';
+      rightPan.style.transform = `rotate(${-angle}deg)`;
+      rightPan.style.transformOrigin = '460px 115px';
+
+      const solvedLeft = angle === 0 && st.lx === 1 && st.l1 === 0 && st.rx === 0;
+      const solvedRight = angle === 0 && st.rx === 1 && st.r1 === 0 && st.lx === 0;
+
+      if (solvedLeft || solvedRight) {
+        const val = solvedLeft ? st.r1 : st.l1;
+        msg.className = 'z-10 rounded-2xl bg-[#DCFCE7] border-2 border-[#10B981] px-4 py-3 text-xs sm:text-sm text-center text-[#065F46] font-extrabold';
+        msg.innerHTML = `🤖🎉 <strong>BERHASIL!</strong> Timbangan setimbang dan kamu menemukan <span class="text-[#7C3AED] text-base">x = ${val}</span> dalam ${st.steps} langkah!`;
+        if (!st.solvedCurrent) {
+          st.solvedCurrent = true;
+          playTone('success');
+          addMilestone('lab_solved');
+          showToast(`Hebat! Kamu menemukan solusi x = ${val}!`, 'success');
+        }
+      } else if (angle !== 0) {
+        msg.className = 'z-10 rounded-2xl bg-[#FCE7F3] border border-[#F9A8D4] px-4 py-3 text-xs sm:text-sm text-center text-[#9D174D]';
+        msg.innerHTML = `🤖⚠️ <strong>Timbangan Miring!</strong> Klik <strong>Batalkan</strong> untuk menyeimbangkannya kembali!`;
+      } else {
+        msg.className = 'z-10 rounded-2xl bg-white/95 border border-[#DDD6FE] px-4 py-3 text-xs sm:text-sm text-center text-slate-700';
+        msg.innerHTML = `🤖 <strong>Robo-Math:</strong> Timbangan setimbang. Lanjutkan hingga tersisa tepat <strong>1 kotak x</strong>!`;
+      }
+    }
+
+    function renderLabObservationTable() {
+      const tbody = document.getElementById('lab-observation-tbody');
+      const logs = appState.labState.stepLogs;
+      tbody.innerHTML = logs.map(r => `
+        <tr class="hover:bg-[#F8F7FF]">
+          <td class="py-2.5 px-4 font-extrabold text-slate-700">${r.step === 0 ? 'Awal' : `Ke-${r.step}`}</td>
+          <td class="py-2.5 px-4 text-slate-700 font-semibold">${r.opLabel}</td>
+          <td class="py-2.5 px-4 font-mono font-extrabold text-[#7C3AED]">${r.eqStr}</td>
+          <td class="py-2.5 px-4">
+            ${r.balanced
+              ? '<span class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#065F46] text-xs font-extrabold">⚖️ Setimbang</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#9D174D] text-xs font-extrabold">⚠️ Miring</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveLabAnalysis() {
+      const q1 = document.getElementById('lab-q1').value.trim();
+      const q2 = document.getElementById('lab-q2').value.trim();
+      const conc = document.getElementById('lab-conclusion').value.trim();
+      if (!q1 && !q2 && !conc) { showToast('Isi minimal satu jawaban analisis atau kesimpulan dulu ya!', 'warning'); return; }
+      playTone('success'); addMilestone('lab_conclusion'); showToast('Analisis & kesimpulan Lab Maya tersimpan!', 'success');
+    }
+
+    // =========================================================================
+    // 7. DISKUSI KELOMPOK
+    // =========================================================================
+    const caseStudies = {
+      1: {
+        badge: '🎒 STUDI KASUS 1: PAKET ALAT TULIS KELAS',
+        title: 'Menghitung Harga Satuan Buku dalam Paket Koperasi',
+        story: 'Pengurus kelas VIII membeli <strong>paket alat tulis</strong> berisi <strong>4 buku catatan</strong> berharga sama dan <strong>1 kotak pensil</strong> seharga <strong>Rp6.000</strong>. Total biaya paket tersebut adalah <strong>Rp26.000</strong>. Berapakah harga 1 buku catatan?',
+        questions: [
+          'Besaran apa yang belum diketahui dan tepat dimisalkan sebagai variabel x?',
+          'Bagaimana model Persamaan Linear Satu Variabel dari total harga paket?',
+          'Jelaskan langkah penyelesaian dan cara mengecek kebenaran jawaban kelompokmu!'
+        ]
+      },
+      2: {
+        badge: '💰 STUDI KASUS 2: TARGET TABUNGAN KELAS',
+        title: 'Merencanakan Iuran Mingguan untuk Kegiatan Kelas',
+        story: 'Kas kelas VIII saat ini memiliki saldo awal <strong>Rp40.000</strong>. Untuk membeli papan mading seharga <strong>Rp100.000</strong>, kelas berencana menabung dengan jumlah tetap setiap minggu selama <strong>5 minggu</strong>. Berapa rupiah yang harus ditabung setiap minggu?',
+        questions: [
+          'Jika tabungan per minggu dimisalkan x rupiah, susunlah model PLSV-nya!',
+          'Berapa besar tabungan yang dibutuhkan setiap minggu agar target Rp100.000 tercapai?',
+          'Jika waktu dipercepat menjadi 4 minggu, berapa rupiah tambahan tabungan per minggunya?'
+        ]
+      }
+    };
+
+    function selectCaseStudy(num) {
+      playTone('pop');
+      appState.selectedCase = num;
+      document.getElementById('case-btn-1').className = num === 1 ? 'px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#8B5CF6] text-white shadow-xs' : 'px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#F8F7FF] hover:bg-[#EDE9FE] text-slate-700 border border-[#DDD6FE]';
+      document.getElementById('case-btn-2').className = num === 2 ? 'px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#8B5CF6] text-white shadow-xs' : 'px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#F8F7FF] hover:bg-[#EDE9FE] text-slate-700 border border-[#DDD6FE]';
+
+      const cs = caseStudies[num];
+      document.getElementById('case-study-card').innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-white text-[#7C3AED] text-xs font-extrabold border border-[#DDD6FE]">${cs.badge}</span>
+        <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900">${cs.title}</h3>
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${cs.story}</p>
+        <div class="bg-white/95 rounded-xl p-3.5 border border-[#BAE6FD] space-y-1">
+          <p class="text-xs font-extrabold text-[#0369A1]">Pertanyaan Penyelidikan Kelompok:</p>
+          <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1">
+            ${cs.questions.map(q => `<li>${q}</li>`).join('')}
+          </ol>
+        </div>
+      `;
+    }
+
+    function generatePresentationCard() {
+      const gName = document.getElementById('disc-group-name').value.trim() || 'Kelompok Robo-Hebat';
+      const members = document.getElementById('disc-members').value.trim() || 'Peserta Didik Kelas VIII';
+      const hyp = document.getElementById('disc-hypothesis').value.trim() || '(Belum diisi)';
+      const vDef = document.getElementById('disc-var').value.trim() || '(Belum diisi)';
+      const eq = document.getElementById('disc-equation').value.trim() || '(Belum diisi)';
+      const steps = document.getElementById('disc-steps').value.trim() || '(Belum diisi)';
+      const conc = document.getElementById('disc-conclusion').value.trim() || '(Belum diisi)';
+
+      playTone('success');
+      addMilestone('discussion_done');
+
+      document.getElementById('presentation-modal-body').innerHTML = `
+        <div class="rounded-2xl bg-[#EDE9FE] border border-[#DDD6FE] p-4">
+          <p class="text-xs font-extrabold text-[#7C3AED] uppercase">${caseStudies[appState.selectedCase].badge}</p>
+          <h4 class="text-base font-display font-bold text-slate-900 mt-0.5">${gName}</h4>
+          <p class="text-xs text-slate-700">Anggota: ${members}</p>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-[#F8F7FF] border border-[#DDD6FE]"><p class="font-extrabold text-slate-800">1. Dugaan Awal:</p><p class="text-slate-700 mt-0.5">${hyp}</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-[#E0F2FE] border border-[#BAE6FD]"><p class="font-extrabold text-[#0369A1]">2. Pemisalan Variabel:</p><p class="text-slate-700 mt-0.5">${vDef}</p></div>
+            <div class="p-3 rounded-xl bg-[#FFEDD5] border border-[#FDBA74]"><p class="font-extrabold text-[#9A3412]">3. Model PLSV:</p><p class="font-mono font-extrabold text-[#7C3AED] mt-0.5">${eq}</p></div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#F8F7FF] border border-[#DDD6FE]"><p class="font-extrabold text-slate-800">4. Strategi &amp; Langkah:</p><p class="text-slate-700 mt-0.5 whitespace-pre-line">${steps}</p></div>
+          <div class="p-3.5 rounded-xl bg-[#DCFCE7] border border-[#86EFAC]"><p class="font-extrabold text-[#065F46]">5. Kesimpulan Akhir:</p><p class="text-[#047857] font-bold mt-0.5">${conc}</p></div>
+        </div>
+      `;
+      document.getElementById('presentation-modal').classList.remove('hidden');
+    }
+
+    function savePeerFeedback() {
+      if (!document.getElementById('disc-peer-feedback').value.trim()) { showToast('Tuliskan tanggapan untuk kelompok lain dulu ya!', 'warning'); return; }
+      playTone('success'); showToast('Tanggapan diskusi kelompok tersimpan!', 'success');
+    }
+
+    // =========================================================================
+    // 8. KUIS INTERAKTIF: SATU SOAL SATU HALAMAN (ONE QUESTION PER PAGE)
+    // =========================================================================
+    const quizData = [
+      {
+        num: 1,
+        format: 'Pilihan Ganda',
+        level: 'Pemahaman',
+        question: 'Dari bentuk-bentuk matematika berikut, manakah yang merupakan Persamaan Linear Satu Variabel (PLSV)?',
+        options: ['A. 3x + 2y = 12', 'B. 5m − 8 = 17', 'C. p² − 9 = 0', 'D. 4k + 1 < 9'],
+        correct: 1,
+        hint: 'Periksa 3 syarat PLSV: tanda (=), hanya 1 jenis variabel, dan pangkat tertingginya 1.',
+        explanation: '5m − 8 = 17 adalah PLSV karena menggunakan tanda (=), hanya memuat 1 variabel (m), dan pangkatnya 1.'
+      },
+      {
+        num: 2,
+        format: 'Pilihan Ganda',
+        level: 'Pemahaman',
+        question: 'Pada persamaan 4x − 7 = 13, koefisien variabel x dan konstanta di ruas kiri berturut-turut adalah...',
+        options: ['A. 4 dan 7', 'B. 4 dan −7', 'C. −7 dan 13', 'D. 4 dan 13'],
+        correct: 1,
+        hint: 'Perhatikan tanda kurang (−) di depan angka 7 pada ruas kiri.',
+        explanation: 'Bilangan di depan variabel x adalah 4 (koefisien), sedangkan konstanta di ruas kiri adalah −7.'
+      },
+      {
+        num: 3,
+        format: 'Pilihan Ganda',
+        level: 'Penerapan',
+        question: 'Nilai x yang memenuhi persamaan x + 12 = 25 adalah...',
+        options: ['A. x = 13', 'B. x = 37', 'C. x = 12', 'D. x = 15'],
+        correct: 0,
+        hint: 'Kurangi kedua ruas dengan 12 agar x berdiri sendiri di ruas kiri.',
+        explanation: 'x + 12 − 12 = 25 − 12 → x = 13. Cek: 13 + 12 = 25 (Benar!).'
+      },
+      {
+        num: 4,
+        format: 'Pilihan Ganda',
+        level: 'Penerapan',
+        question: 'Penyelesaian dari persamaan 3x − 5 = 16 adalah...',
+        options: ['A. x = 3', 'B. x = 5', 'C. x = 7', 'D. x = 21'],
+        correct: 2,
+        hint: 'Langkah 1: Tambahkan 5 ke kedua ruas. Langkah 2: Bagi kedua ruas dengan 3.',
+        explanation: '3x − 5 + 5 = 16 + 5 → 3x = 21 → kedua ruas dibagi 3 menghasilkan x = 7.'
+      },
+      {
+        num: 5,
+        format: 'Benar / Salah',
+        level: 'Pemahaman',
+        question: 'Pernyataan: "Jika kedua ruas pada suatu PLSV dikalikan bilangan sama yang bukan nol, maka nilai penyelesaiannya tetap sama."',
+        options: ['Benar', 'Salah'],
+        correct: 0,
+        hint: 'Ingat hukum kesetaraan timbangan: perlakuan adil di kedua ruas menjaga kesamaan.',
+        explanation: 'BENAR! Mengalikan kedua ruas dengan bilangan sama (≠ 0) menghasilkan persamaan ekuivalen.'
+      },
+      {
+        num: 6,
+        format: 'Benar / Salah',
+        level: 'Penalaran',
+        question: 'Pernyataan: "Nilai y yang memenuhi persamaan 2y + 8 = 2 adalah y = 5."',
+        options: ['Benar', 'Salah'],
+        correct: 1,
+        hint: 'Coba masukkan y = 5 ke ruas kiri: apakah 2(5) + 8 sama dengan 2?',
+        explanation: 'SALAH! Seharusnya 2y = 2 − 8 → 2y = −6 → y = −3. Jika y = 5, maka 2(5) + 8 = 18 ≠ 2.'
+      },
+      {
+        num: 7,
+        format: 'Benar / Salah',
+        level: 'Penerapan',
+        question: 'Pernyataan: "Kalimat matematika dari \'Empat kurangnya dari dua kali suatu bilangan p adalah 10\' yaitu 2p − 4 = 10."',
+        options: ['Benar', 'Salah'],
+        correct: 0,
+        hint: '"Empat kurangnya dari A" berarti A dikurangi 4 (A − 4).',
+        explanation: 'BENAR! Dua kali p adalah 2p, dan empat kurangnya dari 2p ditulis 2p − 4 = 10.'
+      },
+      {
+        num: 8,
+        format: 'Analisis HOTS',
+        level: 'Penalaran',
+        question: 'Diketahui persamaan 5x − 4 = 2x + 11. Berapakah nilai dari 2x + 1?',
+        options: ['A. 5', 'B. 10', 'C. 11', 'D. 15'],
+        correct: 2,
+        hint: 'Kumpulkan suku x di kiri dan konstanta di kanan untuk mencari x, lalu hitung 2x + 1.',
+        explanation: '5x − 2x = 11 + 4 → 3x = 15 → x = 5. Maka nilai 2x + 1 = 2(5) + 1 = 11.'
+      },
+      {
+        num: 9,
+        format: 'Analisis HOTS',
+        level: 'Penalaran',
+        question: 'Sebuah segitiga sama kaki memiliki dua sisi kaki masing-masing (2x + 1) cm dan alas x cm. Jika kelilingnya 32 cm, berapakah panjang sisi kakinya?',
+        options: ['A. 6 cm', 'B. 11 cm', 'C. 13 cm', 'D. 15 cm'],
+        correct: 2,
+        hint: 'Keliling = (2x + 1) + (2x + 1) + x = 32. Setelah ketemu x, hitung panjang sisi kaki (2x + 1).',
+        explanation: '5x + 2 = 32 → 5x = 30 → x = 6 cm. Panjang sisi kaki = 2(6) + 1 = 13 cm.'
+      },
+      {
+        num: 10,
+        format: 'Analisis HOTS',
+        level: 'Penalaran',
+        question: 'Tarif ojek online terdiri dari biaya awal Rp6.000 dan tarif perjalanan Rp2.500 per km. Jika Budi membayar total Rp26.000, berapa km jarak perjalanan Budi?',
+        options: ['A. 6 km', 'B. 8 km', 'C. 10 km', 'D. 12 km'],
+        correct: 1,
+        hint: 'Susun model PLSV: 2.500x + 6.000 = 26.000, dengan x = jarak (km).',
+        explanation: '2.500x + 6.000 = 26.000 → 2.500x = 20.000 → x = 20.000 ÷ 2.500 = 8 km.'
+      }
+    ];
+
+    // Generator Wajah SVG Robo-Math (Senang vs Menyemangati)
+    function getRobotFaceSVG(mood) {
+      if (mood === 'happy') {
+        return `
+          <svg viewBox="0 0 80 80" class="w-full h-full" role="img" aria-label="Robo-Math Senang">
+            <line x1="40" y1="6" x2="40" y2="16" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="40" cy="6" r="4.5" fill="#FEF9C3" stroke="#EAB308" stroke-width="2"/>
+            <rect x="12" y="16" width="56" height="48" rx="16" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2.5"/>
+            <rect x="18" y="23" width="44" height="34" rx="11" fill="#DCFCE7" stroke="#10B981" stroke-width="2"/>
+            <path d="M26 37 Q31 31 36 37" fill="none" stroke="#065F46" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 37 Q49 31 54 37" fill="none" stroke="#065F46" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="25" cy="44" rx="4" ry="2.2" fill="#F9A8D4"/>
+            <ellipse cx="55" cy="44" rx="4" ry="2.2" fill="#F9A8D4"/>
+            <path d="M32 45 Q40 54 48 45" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 80 80" class="w-full h-full" role="img" aria-label="Robo-Math Menyemangati">
+          <line x1="40" y1="6" x2="40" y2="16" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="40" cy="6" r="4.5" fill="#FFEDD5" stroke="#F97316" stroke-width="2"/>
+          <rect x="12" y="16" width="56" height="48" rx="16" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="2.5"/>
+          <rect x="18" y="23" width="44" height="34" rx="11" fill="#FEF9C3" stroke="#EAB308" stroke-width="2"/>
+          <circle cx="31" cy="37" r="3.8" fill="#1E293B"/>
+          <circle cx="49" cy="37" r="3.8" fill="#1E293B"/>
+          <path d="M33 48 Q40 45 47 48" fill="none" stroke="#EA580C" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // Render Nomor Soal 1-10 + Progress Bar Kuis
+    function renderQuizStepperHeader() {
+      const total = quizData.length;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+
+      document.getElementById('quiz-step-indicator').textContent = appState.quizShowingResult
+        ? 'Ringkasan Hasil'
+        : `Soal ${appState.quizCurrentIdx + 1} dari ${total}`;
+      document.getElementById('quiz-answered-text').textContent = `${answeredCount} / ${total} Terjawab`;
+      document.getElementById('quiz-progress-fill').style.width = `${Math.max(10, Math.round((answeredCount / total) * 100))}%`;
+
+      const pillsContainer = document.getElementById('quiz-number-pills');
+      pillsContainer.innerHTML = quizData.map((q, idx) => {
+        const ans = appState.quizAnswers[idx];
+        const isActive = !appState.quizShowingResult && idx === appState.quizCurrentIdx;
+
+        let cls = 'bg-white text-slate-600 border-[#DDD6FE] hover:bg-[#EDE9FE]';
+        if (ans && ans.isCorrect) {
+          cls = 'bg-[#DCFCE7] text-[#065F46] border-[#10B981]';
+        } else if (ans && !ans.isCorrect) {
+          cls = 'bg-[#FCE7F3] text-[#9D174D] border-[#EC4899]';
+        }
+        if (isActive) {
+          cls += ' ring-2 ring-[#8B5CF6] ring-offset-1 font-extrabold scale-105';
+        }
+
+        return `
+          <button
+            onclick="goToQuizQuestion(${idx})"
+            class="h-10 rounded-xl border-2 text-xs font-extrabold transition flex items-center justify-center ${cls}"
+            title="Buka Soal ${q.num}"
+          >
+            ${q.num}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render Tepat 1 Soal pada Halaman Kuis
+    function renderSingleQuizQuestion() {
+      appState.quizShowingResult = false;
+      document.getElementById('quiz-single-card-wrapper').classList.remove('hidden');
+      document.getElementById('quiz-result-page').classList.add('hidden');
+
+      renderQuizStepperHeader();
+
+      const idx = appState.quizCurrentIdx;
+      const item = quizData[idx];
+      const existingAns = appState.quizAnswers[idx];
+      const answeredTotal = Object.keys(appState.quizAnswers).length;
+
+      const formatColors = {
+        'Pilihan Ganda': 'bg-[#E0F2FE] text-[#0284C7] border-[#BAE6FD]',
+        'Benar / Salah': 'bg-[#FFEDD5] text-[#EA580C] border-[#FDBA74]',
+        'Analisis HOTS': 'bg-[#FCE7F3] text-[#DB2777] border-[#F9A8D4]'
+      };
+
+      const optionsHTML = item.options.map((opt, oIdx) => {
+        let btnCls = 'bg-white hover:bg-[#EDE9FE] border-[#DDD6FE] text-slate-800';
+        let statusIcon = '';
+
+        if (existingAns) {
+          if (oIdx === item.correct) {
+            btnCls = 'bg-[#DCFCE7] border-[#10B981] text-[#065F46] font-extrabold';
+            statusIcon = '✅';
+          } else if (oIdx === existingAns.chosen && !existingAns.isCorrect) {
+            btnCls = 'bg-[#FCE7F3] border-[#EC4899] text-[#9D174D] font-extrabold';
+            statusIcon = '❌';
+          } else {
+            btnCls = 'bg-white/70 border-slate-200 text-slate-400';
+          }
+        }
+
+        return `
+          <button
+            onclick="answerCurrentQuiz(${oIdx})"
+            class="w-full text-left px-5 py-4 rounded-2xl border-2 text-sm sm:text-base font-bold transition flex items-center justify-between gap-3 ${btnCls}"
+          >
+            <span>${opt}</span>
+            <span class="text-base shrink-0">${statusIcon}</span>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHTML = '';
+      if (existingAns) {
+        if (existingAns.isCorrect) {
+          feedbackHTML = `
+            <div class="rounded-2xl bg-[#DCFCE7] border-2 border-[#86EFAC] p-4 sm:p-5 flex items-start gap-4">
+              <div class="w-14 h-14 shrink-0">${getRobotFaceSVG('happy')}</div>
+              <div class="space-y-1 text-xs sm:text-sm text-[#065F46]">
+                <p class="font-display font-bold text-base">🎉 Hebat! Jawabanmu Tepat!</p>
+                <p class="leading-relaxed"><strong>Penjelasan:</strong> ${item.explanation}</p>
+              </div>
+            </div>
+          `;
+        } else {
+          feedbackHTML = `
+            <div class="rounded-2xl bg-[#FFEDD5] border-2 border-[#FDBA74] p-4 sm:p-5 flex items-start gap-4">
+              <div class="w-14 h-14 shrink-0">${getRobotFaceSVG('encourage')}</div>
+              <div class="space-y-1.5 text-xs sm:text-sm text-[#9A3412]">
+                <p class="font-display font-bold text-base">💡 Semangat! Yuk cek petunjuk langkahnya:</p>
+                <p><strong>Petunjuk:</strong> ${item.hint}</p>
+                <p><strong>Pembahasan:</strong> ${item.explanation}</p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('quiz-single-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3.5 py-1 rounded-xl bg-[#8B5CF6] text-white text-xs font-extrabold">Soal ${item.num} / ${quizData.length}</span>
+            <span class="px-3 py-1 rounded-xl border text-xs font-extrabold ${formatColors[item.format] || ''}">${item.format}</span>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-white border border-[#DDD6FE] text-xs font-extrabold text-slate-600">
+            Tingkat: ${item.level}
+          </span>
+        </div>
+
+        <p class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed pt-1">
+          ${item.question}
+        </p>
+
+        <div class="grid grid-cols-1 ${item.options.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2'} gap-3">
+          ${optionsHTML}
+        </div>
+
+        ${feedbackHTML}
+      `;
+
+      // Update tombol Prev / Next / Lihat Hasil
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const finishBtn = document.getElementById('quiz-finish-btn');
+
+      prevBtn.disabled = idx === 0;
+      const isLast = idx === quizData.length - 1;
+      const allAnswered = answeredTotal === quizData.length;
+
+      nextBtn.classList.toggle('hidden', isLast);
+      finishBtn.classList.toggle('hidden', !(isLast || allAnswered));
+    }
+
+    function answerCurrentQuiz(chosenIdx) {
+      const idx = appState.quizCurrentIdx;
+      const item = quizData[idx];
+      const isCorrect = chosenIdx === item.correct;
+      appState.quizAnswers[idx] = { chosen: chosenIdx, isCorrect };
+
+      playTone(isCorrect ? 'success' : 'hint');
+      if (Object.keys(appState.quizAnswers).length === quizData.length) {
+        addMilestone('quiz_completed');
+      }
+      renderSingleQuizQuestion();
+    }
+
+    function goToQuizQuestion(newIdx) {
+      if (newIdx < 0 || newIdx >= quizData.length) return;
+      playTone('pop');
+      appState.quizCurrentIdx = newIdx;
+      renderSingleQuizQuestion();
+    }
+
+    function showQuizResultPage() {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (answeredCount < quizData.length) {
+        showToast(`Masih ada ${quizData.length - answeredCount} soal yang belum dijawab. Kamu tetap bisa melihat hasil sementara!`, 'info');
+      }
+
+      playTone('success');
+      appState.quizShowingResult = true;
+      renderQuizStepperHeader();
+
+      document.getElementById('quiz-single-card-wrapper').classList.add('hidden');
+      document.getElementById('quiz-result-page').classList.remove('hidden');
+
+      let correctCount = 0;
+      quizData.forEach((_, idx) => {
+        if (appState.quizAnswers[idx] && appState.quizAnswers[idx].isCorrect) correctCount++;
+      });
+      const wrongCount = quizData.length - correctCount;
+      const score = correctCount * 10;
+
+      document.getElementById('quiz-final-score').textContent = score;
+      document.getElementById('quiz-correct-count').textContent = correctCount;
+      document.getElementById('quiz-wrong-count').textContent = wrongCount;
+
+      const sName = appState.studentName ? ` ${appState.studentName}` : '';
+      let msg = '';
+      if (score >= 80) {
+        msg = `Luar biasa${sName}! Kamu sudah menguasai Persamaan Linear Satu Variabel dengan sangat baik. Pertahankan semangat belajarmu!`;
+        document.getElementById('quiz-result-robot-svg').innerHTML = getRobotFaceSVG('happy');
+      } else if (score >= 60) {
+        msg = `Bagus${sName}! Pemahaman dasarmu sudah kuat. Klik nomor soal yang masih keliru di bawah untuk meninjau pembahasannya ya!`;
+        document.getElementById('quiz-result-robot-svg').innerHTML = getRobotFaceSVG('happy');
+      } else {
+        msg = `Tetap semangat${sName}! Coba ulangi eksperimen di Lab Maya Robo-Balance, lalu tekan Ulangi Kuis untuk meningkatkan skormu!`;
+        document.getElementById('quiz-result-robot-svg').innerHTML = getRobotFaceSVG('encourage');
+      }
+      document.getElementById('quiz-motivation-msg').textContent = msg;
+
+      // Ringkasan nomor soal yang bisa diklik untuk review
+      document.getElementById('quiz-review-grid').innerHTML = quizData.map((q, idx) => {
+        const ans = appState.quizAnswers[idx];
+        let badge = 'bg-slate-100 text-slate-500 border-slate-200';
+        let label = 'Belum';
+        if (ans && ans.isCorrect) { badge = 'bg-[#DCFCE7] text-[#065F46] border-[#86EFAC]'; label = '✅ Benar'; }
+        else if (ans && !ans.isCorrect) { badge = 'bg-[#FCE7F3] text-[#9D174D] border-[#F9A8D4]'; label = '❌ Salah'; }
+
+        return `
+          <button onclick="goToQuizQuestion(${idx})" class="p-3 rounded-xl border-2 text-left transition hover:scale-[1.02] ${badge}">
+            <p class="text-xs font-extrabold">Soal ${q.num}</p>
+            <p class="text-[11px] font-bold mt-0.5">${label}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function resetQuiz() {
+      playTone('pop');
+      appState.quizAnswers = {};
+      appState.quizCurrentIdx = 0;
+      appState.quizShowingResult = false;
+      renderSingleQuizQuestion();
+      showToast('Kuis direset dan kembali ke Soal 1. Semangat!', 'info');
+    }
+
+    // =========================================================================
+    // 9. REFLEKSI & SERTIFIKAT
+    // =========================================================================
+    function selectMood(moodLabel) {
+      playTone('pop');
+      appState.reflection.mood = moodLabel;
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        if (btn.dataset.mood === moodLabel) {
+          btn.classList.add('border-[#8B5CF6]', 'bg-[#EDE9FE]', 'ring-2', 'ring-purple-200');
+          btn.classList.remove('border-[#DDD6FE]', 'bg-[#F8F7FF]');
+        } else {
+          btn.classList.remove('border-[#8B5CF6]', 'bg-[#EDE9FE]', 'ring-2', 'ring-purple-200');
+          btn.classList.add('border-[#DDD6FE]', 'bg-[#F8F7FF]');
+        }
+      });
+    }
+
+    function updateScaleSlider(num, val) {
+      if (num === 1) appState.reflection.scale1 = Number(val);
+      if (num === 2) appState.reflection.scale2 = Number(val);
+      document.getElementById(`scale-val-${num}`).textContent = `${val} / 5`;
+    }
+
+    function finishLearning() {
+      playTone('success');
+      addMilestone('reflection_finished');
+
+      document.getElementById('cert-student-name').value = appState.studentName || 'Peserta Didik Kelas VIII';
+      document.getElementById('cert-progress').textContent = document.getElementById('progress-percent-text').textContent;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (answeredCount > 0) {
+        let correctCount = 0;
+        Object.values(appState.quizAnswers).forEach(a => { if (a.isCorrect) correctCount++; });
+        document.getElementById('cert-quiz-score').textContent = `${correctCount * 10} / 100`;
+      } else {
+        document.getElementById('cert-quiz-score').textContent = 'Belum Kuis';
+      }
+
+      const totalLabSteps = Math.max(0, appState.labState.stepLogs.length - 1);
+      document.getElementById('cert-lab-count').textContent = `${totalLabSteps} Langkah`;
+      document.getElementById('cert-mood').textContent = appState.reflection.mood || 'Semangat! 🤖';
+
+      document.getElementById('certificate-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 10. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('beranda');
+      startRobotChestAnimation();
+      switchMateriTab(1);
+      renderClassifierGame();
+      setAnatomyEq(0);
+      renderStepDemo();
+      renderWorkedExamples();
+      renderQuickChecks();
+      loadLabPreset(1, 4, 0, 9, 'Level 1');
+      selectCaseStudy(1);
+      renderSingleQuizQuestion();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
